@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="hy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="khaq.js"></script>
+<title>Андик — табло</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work. IDEA same tile табло, bilingual (English big, Armenian small) for a non-Armenian speaker.
+   PICTURE the phone. COLOUR Telegram blue, green done. TYPE system sans. LAYOUT one phone + notes */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f8,#0e1114);--ink:light-dark(#111,#eef1f4);--mut:light-dark(#5b6670,#9aa6b1);--blue:#2aabee;--ok:#1aa34a;--line:light-dark(#d9dee3,#2b333b);--card:light-dark(#fff,#171c21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;padding:24px max(4vw,16px,env(safe-area-inset-left,0px));overflow-x:clip}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
+.lead{color:var(--mut);margin:0 0 20px;max-width:75ch}
+.wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:28px;max-width:900px;align-items:start}
+.phone{border:10px solid #111;border-radius:34px;height:720px;max-width:390px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:700}
+.hd button{border:0;background:none;color:var(--blue);font:600 15px system-ui;cursor:pointer;padding:4px}.hd span{color:var(--blue)}
+.body{flex:1;overflow-y:auto;padding:4px 12px 12px}
+.tiles{display:grid;gap:10px;padding-top:12px}
+.tile{border:0;border-radius:14px;min-height:110px;padding:16px;color:#fff;background:var(--blue);cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:space-between;font:700 22px system-ui}
+.tile i{font:500 15px system-ui;font-style:normal;opacity:.9}.tile small{font:500 13px system-ui;opacity:.9}
+.tile.done{background:var(--ok)}
+.pt{font-size:22px;font-weight:700;margin:8px 0 2px}.ps{color:var(--mut);margin:0 0 6px}
+.it{padding:10px 0;border-bottom:1px solid var(--line)}
+.tot{text-align:right;font-size:12px;color:var(--mut);white-space:nowrap}.tot b{font-size:20px;color:var(--ok)}
+.lot{display:grid;grid-template-columns:1fr 1fr 40px;gap:6px;margin-top:6px;align-items:center}
+.x{border:0;background:light-dark(#fde7e5,#3a1d1b);color:#d93a2b;border-radius:8px;height:40px;font:700 16px system-ui;cursor:pointer}
+.rm{border:0;background:none;color:#d93a2b;font:600 13px system-ui;padding:4px 0;cursor:pointer;margin-left:12px}
+.nm{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.nm b{font-size:17px}.nm small{display:block;color:var(--mut);font-size:12px}
+input{font:600 18px system-ui;padding:9px 6px;text-align:right;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+input.dt{text-align:center;font-size:16px}
+.ml{border:0;background:none;color:var(--blue);font:600 13px system-ui;padding:4px 0;cursor:pointer}
+.add{margin:8px 0 0;width:100%;border:1px dashed var(--blue);background:none;color:var(--blue);border-radius:10px;padding:12px;font:600 15px system-ui;cursor:pointer}
+.nf{display:grid;gap:6px;margin-top:8px}.nf input{text-align:left;font-weight:400}.nf button{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:11px;font:600 15px system-ui}
+.wait{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--mut);margin-top:12px}
+.foot{padding:10px 12px;border-top:1px solid var(--line);display:grid;gap:8px}
+.big{border:0;border-radius:10px;padding:13px;font:600 16px system-ui;cursor:pointer}.ok{background:var(--ok);color:#fff}.no{background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.sum h4{margin:12px 0 4px}.sum div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:5px 0;font-size:15px}.sum b{white-space:nowrap}
+.notes h2{font-size:19px;margin:0 0 8px}.notes ul{margin:0;padding-left:20px;color:var(--mut)}.notes li{margin-bottom:8px}
+.gsum{padding:8px 14px;background:light-dark(#eef6fc,#14232e);border-bottom:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between}.gsum b{font-size:16px}
+.grp{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:0 10px 4px}
+.gh{display:flex;justify-content:space-between;align-items:center;margin:0 -10px;padding:9px 12px;background:var(--blue);color:#fff;border-radius:11px 11px 0 0;font-weight:700}
+.gh b{white-space:nowrap}
+.lot3{display:grid;grid-template-columns:1fr 1fr 1fr 36px;gap:5px;margin-top:6px;align-items:center}
+.lot3 input{font-size:16px;padding:8px 4px}
+.lh{display:grid;grid-template-columns:1fr 1fr 1fr 36px;gap:5px;font-size:11px;color:var(--mut);margin-top:4px}.lh span{text-align:center}
+.nf select{font:16px system-ui;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.rw{display:grid;grid-template-columns:1fr 110px 24px auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rw b{font-size:17px}.rw small{display:block;color:var(--mut);font-size:12px}.rw em{font-style:normal;color:var(--mut);font-size:13px}.rw input{font-size:20px}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.nav button{border:0;background:none;color:var(--mut);padding:8px 0 6px;font:600 20px system-ui;cursor:pointer;display:grid;justify-items:center}
+.nav button span{font-size:12px}.nav button.on{color:var(--blue);box-shadow:inset 0 3px 0 var(--blue)}
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:28px;max-width:900px}
+.vg h2{font-size:20px;margin:0 0 4px}.vg p{color:var(--mut);margin:0 0 10px;font-size:15px}
+</style>
+<style>/* Mini App: экран телефона на весь экран */
+body{padding:0!important;overflow:hidden}
+body>h1,body>.lead,.col>h2,.col>p,.pc,.vg>div>h2,.vg>div>p{display:none!important}
+.grid,.vg,.wrap{display:block!important;max-width:none!important;gap:0!important}
+.phone{border:0!important;border-radius:0!important;max-width:none!important;height:100vh!important;height:100dvh!important}
+.sum h4{margin:12px 0 4px}.sum div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:5px 0;font-size:15px}.sum b{white-space:nowrap}
+</style>
+
+<h1>Андик — табло (вариант A)</h1>
+<p class="lead">Три раздела: Production, Warehouse stock, Raw materials. Демо, числа условные.</p>
+<div class="vg">
+<div><h2>A. Три большие кнопки</h2><p>Как у Нвард: главный экран — 3 кнопки, нажал → раздел, «← Back» назад.</p><div class="phone" id="ph"></div></div>
+<div hidden><h2>B. Нижнее меню</h2><p>Три раздела всегда внизу экрана (🏭 📦 🧪), переключение одним нажатием, без «назад».</p><div class="phone" id="ph2"></div></div>
+</div>
+<p class="lead" style="margin-top:18px">Raw materials: только остаток кг по 4 позициям + «Add new raw». Production — по группам (шт → кг). Warehouse — даты партий и Total.</p>
+<script>
+{
+const ST=[["Թթվասեր մթ 200գ", "Small yellow"], ["Թթվասեր մթ 400գ", "Yellow  0/4"], ["Թթվասեր մթ 700 գր", "Kash 700 g"], ["Թթվասեր մթ խաշ", "Kash"], ["Թթվասեր մթ 4.5կգ", "Bucket Blue"], ["Բանկա 500գ. Սուսան", "GLASS BOTTLES 0,5 kg"], ["Թթվասեր մթ սպ 1000գ", "White Xash 1 kg"], ["Թթվասեր 400գ", "Cmetah"], ["Թթվասեր 900գ", "White 900 g"], ["Թթվասեր 3 կգ", "Bucket Small 3kg"], ["Մծ 500 գր", "Small Makun"], ["Մծ կգ դ", "Yellow Makun"], ["Մծ 1800գ", "Green Makun"], ["Մծ 1 կգ սպ․", "White Makun"], ["ՄԱծուն դույլ", "Makun 5L"], ["Քմ 450գ.", "Small Qamats"], ["Քմ 1 կգ", "Green kash"], ["Քմ դույլ", "Bucket Red"], ["Կաթն 200գ", "Small tvarog"], ["Կաթն 1 կգ", "Black Kash"], ["Կաթն դույլ", "Bucket Green"], ["Կաթն  էժան", "White Tvarog"], ["Թան", "Tan"], ["Ակռ.", "Akr"], ["Կաթ 2լ", "Milk 2L"], ["Կաթ 1լ", "Milk 1L"], ["Կաթի պակետ", "Milk Pachet"], ["Հորած պ դույլ", "Bucket white (Bucket cheese)"], ["Հորած վակում", "Green cheese"], ["Յոգուրտ 1կգ  ելակ", "Big Yogurt RED"], ["Յոգուրտ 1կգ  դեղձ", "Big Yogurt Yellow"], ["Յոգուրտ 350գր. Ելակ", "Yogurt 350g RED"], ["Յոգուրտ 350գր. Դեղձ", "Yogurt 350g yellow"], ["Յոգուրտ 350գր. Հապալաս", "Yogurt 350g purple"], ["Յոգուրտ   95գ 1,5%", "Small Yogurt sticker RED"], ["Յոգուրտ   95գ 1,5%", "Small Yogurt sticker Yellow"], ["Թան 2լ հատ", "Tan 2L"], ["Ռեժան", "Rejan"], ["Թան", "SMALL TAN 230ml"], ["Ակռ.", "SMALL Akr230 ml"], ["Մածնաբրդոշ", "Matsnabrdosh"]];
+const PR=[["ԹԹ մթերք", [["Թթվասեր մթ 200գ", "Small yellow", 0.2], ["Թթվասեր մթ 400գ", "Yellow  0/4", 0.4], ["Թթվասեր մթ 700 գր", "Kash 700 g", 0.7], ["Թթվասեր մթ խաշ", "Kash", 1], ["Թթվասեր մթ 4.5կգ", "Bucket Blue", 4.5], ["Բանկա 500գ. Սուսան", "GLASS BOTTLES 0,5 kg", 0.5], ["Թթվասեր մթ սպ 1000գ", "White Xash 1 kg", 1]]], ["Թթվասեր", [["Թթվասեր 400գ", "Cmetah", 0.4], ["Թթվասեր 900գ", "White 900 g", 0.9], ["Թթվասեր 3 կգ", "Bucket Small 3kg", 3]]], ["Մածուն", [["Մծ 500 գր", "Small Makun", 0.5], ["Մծ կգ դ", "Yellow Makun", 0.95], ["Մծ 1800գ", "Green Makun", 1.8], ["Մծ 1 կգ սպ․", "White Makun", 1], ["ՄԱծուն դույլ", "Makun 5L", 5]]], ["Քամած մածուն", [["Քմ 450գ.", "Small Qamats", 0.45], ["Քմ 1 կգ", "Green kash", 1], ["Քմ դույլ", "Bucket Red", 5]]], ["Կաթնաշոռ", [["Կաթն 200գ", "Small tvarog", 0.2], ["Կաթն 1 կգ", "Black Kash", 1], ["Կաթն դույլ", "Bucket Green", 5]]], ["Էժան կաթնաշոռ", [["Կաթն  էժան", "White Tvarog", null]]], ["Թան", [["Թան", "Tan", 0.5], ["Թան 2լ հատ", "Tan 2L", 2], ["Թան", "SMALL TAN 230ml", 0.23]]], ["Ակռ", [["Ակռ.", "Akr", null], ["Ակռ.", "SMALL Akr230 ml", 0.23]]], ["Կաթ", [["Կաթ 2լ", "Milk 2L", 2], ["Կաթ 1լ", "Milk 1L", 1], ["Կաթի պակետ", "Milk Pachet", 1]]], ["Հորած պանիր", [["Հորած պ դույլ", "Bucket white (Bucket cheese)", 5], ["Հորած վակում", "Green cheese", null]]], ["Պանիր Լոռի", [["Պանիր Լոռի", "Lori cheese", null]]], ["Պանիր Չանախ", [["Պանիր Չանախ", "Chanakh cheese", null]]], ["Պանրային արտադրանք", [["Պանրային արտ.", "Cheese product", null]]], ["Յոգուրտ ելակ", [["Յոգուրտ 1կգ  ելակ", "Big Yogurt RED", 1], ["Յոգուրտ 350գր. Ելակ", "Yogurt 350g RED", 0.35], ["Յոգուրտ   95գ 1,5%", "Small Yogurt sticker RED", 0.095]]], ["Յոգուրտ դեղձ", [["Յոգուրտ 1կգ  դեղձ", "Big Yogurt Yellow", 1], ["Յոգուրտ 350գր. Դեղձ", "Yogurt 350g yellow", 0.35], ["Յոգուրտ   95գ 1,5%", "Small Yogurt sticker Yellow", 0.095]]], ["Յոգուրտ հապալաս", [["Յոգուրտ 350գր. Հապալաս", "Yogurt 350g purple", 0.35]]], ["Ռեժան", [["Ռեժան", "Rejan", null]]], ["Մածնաբրդոշ", [["Մածնաբրդոշ", "Matsnabrdosh", 0.5]]]];
+const SEC=[["Production","Արտադրություն",PR],["Warehouse stock","Պահեստի մնացորդ",ST],["Raw materials","Հումք",[["Կաթի փոշի անյուղ","Milk powder"],["Կաթնային յուղի փոխարինիչ Էկոլակտ","ZMZh / Ecolact"],["Սառեցված սերուցք 50%","Cream 50%"],["Կարագ","Butter"]]]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DT=KHAQ.dt;
+const PB=PR.map(G=>G[1].length),SB=ST.length,RB=SEC[2][2].length;
+{const ex=KHAQ.ls.get('khaq_andik_lists',null);if(ex){(ex.pr||[]).forEach((l,g)=>{if(PR[g])l.forEach(a=>{if(!PR[g][1].some(b=>b[1]==a[1]))PR[g][1].push(a)})});(ex.st||[]).forEach(a=>{if(!ST.some(b=>b[1]==a[1]))ST.push(a)});(ex.raw||[]).forEach(a=>{if(!SEC[2][2].some(b=>b[1]==a[1]))SEC[2][2].push(a)})}}
+const MODE='tiles';const el=document.getElementById('ph');
+const V=KHAQ.ls.get('khaq_andik_day_'+KHAQ.date,{});
+KHAQ.onSave(()=>{KHAQ.ls.set('khaq_andik_day_'+KHAQ.date,V);KHAQ.ls.set('khaq_andik_lists',{pr:PR.map((G,g)=>G[1].slice(PB[g])),st:ST.slice(SB),raw:SEC[2][2].slice(RB)})});
+const T=x=>String(x??'').trim();
+const payload=()=>{const p={},w={},r={};const v0=V[0]||{},v1=V[1]||{},v2=V[2]||{};
+ const C=x=>T(x).replace(/[,;:|]/g,'.');
+ Object.keys(v0).forEach(k=>{const[g,j]=k.split('_').map(Number);if(!PR[g]||!PR[g][1][j])return;const l=(v0[k]||[]).map(x=>[C(x.d),C(x.q),C(x.kg)]).filter(x=>x[1]||x[2]);if(l.length)p[k]=l.map(x=>x.join(',')).join(';')});
+ Object.keys(v1).forEach(j=>{if(!ST[j])return;const l=(v1[j]||[]).map(x=>[C(x.d),C(x.q)]).filter(x=>x[1]);if(l.length)w[j]=l.map(x=>x.join(',')).join(';')});
+ Object.keys(v2).forEach(j=>{if(SEC[2][2][j]&&T(v2[j]))r[j]=T(v2[j])});
+ const xp={};PR.forEach((G,g)=>{const e=G[1].slice(PB[g]).map(a=>a[1]);if(e.length)xp[g]=e});
+ return{s:'andik',p,w,r,x:{pr:xp,st:ST.slice(SB).map(a=>a[1]),raw:SEC[2][2].slice(RB).map(a=>a[1])}}};
+const filled=i=>Object.values(V[i]||{}).some(l=>typeof l==='string'?l!=='':l.some(x=>x.q!==''&&x.q!=null));
+function home(){if(MODE==='bar')return sec(0);el.innerHTML='<div class="hd">Andik · Today / Այսօր<span>'+DT+'</span></div><div class="body"><div class="tiles">'+SEC.map((s,i)=>'<button class="tile'+(filled(i)?' done':'')+'" data-i="'+i+'">'+s[0]+'<i>'+s[1]+'</i><small>'+(filled(i)?'✓ filled':s[2]?s[2].length+' items':'list coming')+'</small></button>').join('')+'</div></div><div class="foot"><button class="big ok">Check &amp; send</button></div>';
+ el.querySelectorAll('.tile').forEach(t=>t.onclick=()=>sec(+t.dataset.i));el.querySelector('.foot .ok').onclick=summary}
+
+const num=x=>parseFloat(String(x||'').replace(',','.'))||0;
+const kgOf=(it,l)=>l.kg!==''&&l.kg!=null?num(l.kg):(it[2]?num(l.q)*it[2]:0);
+function prodSec(i){const v=V[0]=V[0]||{};
+ const gt=g=>PR[g][1].reduce((a,it,j)=>a+((v[g+'_'+j])||[]).reduce((b,l)=>b+kgOf(it,l),0),0);
+ const all=()=>PR.reduce((a,_,g)=>a+gt(g),0);
+ el.innerHTML='<div class="hd"><button>← Back</button><span>'+DT+'</span></div><div class="gsum" id="gsum"></div><div class="body"><p class="pt">Production</p><p class="ps">Արտադրություն — pcs → kg</p>'+PR.map((G,g)=>'<div class="grp"><div class="gh"><span>'+esc(G[0])+'</span><b class="gk" data-g="'+g+'">'+gt(g).toFixed(1)+' kg</b></div>'+G[1].map((it,j)=>{const key=g+'_'+j,lots=v[key]||[{d:'',q:'',kg:''}];return'<div class="it" data-k="'+key+'"><div class="nm"><div><b>'+esc(it[1]||it[0])+'</b><small>'+esc(it[0])+(it[2]?' · 1 pc = '+it[2]+' kg':' · kg by hand')+'</small></div></div><div class="lh"><span>date</span><span>pcs</span><span>kg</span><span></span></div>'+lots.map((l,k)=>'<div class="lot3"><input class="dt" data-n="'+k+'" data-f="d" placeholder="date" value="'+esc(l.d)+'"><input inputmode="decimal" data-n="'+k+'" data-f="q" placeholder="pcs" value="'+esc(l.q)+'"><input inputmode="decimal" class="kg" data-n="'+k+'" data-f="kg" placeholder="'+(it[2]&&l.q?(num(l.q)*it[2]).toFixed(1):'kg')+'" value="'+esc(l.kg)+'">'+(k>0?'<button class="x" data-n="'+k+'">✕</button>':'<span></span>')+'</div>').join('')+'<button class="ml">+ another date</button></div>'}).join('')+'</div>').join('')+'<button class="add">+ Add new item / Ավելացնել ապրանք</button><div class="pick"></div></div><div class="foot"><button class="big ok">✓ Done</button></div>';
+ const upd=()=>{el.querySelectorAll('.gk').forEach(b=>b.textContent=gt(+b.dataset.g).toFixed(1)+' kg');el.querySelector('#gsum').innerHTML='Total today <b>'+all().toFixed(1)+' kg</b>'};upd();
+ el.querySelector('.hd button').onclick=home;el.querySelector('.foot .ok').onclick=home;
+ el.querySelectorAll('.it').forEach(itEl=>{const key=itEl.dataset.k,[g,j]=key.split('_').map(Number),it=PR[g][1][j];
+  itEl.querySelectorAll('input').forEach(n=>n.oninput=()=>{const l=v[key]=v[key]||[{d:'',q:'',kg:''}];l[+n.dataset.n][n.dataset.f]=n.value;if(n.dataset.f=='q'&&it[2]){const k=itEl.querySelectorAll('.kg')[+n.dataset.n];k.placeholder=n.value?(num(n.value)*it[2]).toFixed(1):'kg'}upd()});
+  itEl.querySelectorAll('.x').forEach(x=>x.onclick=()=>{v[key].splice(+x.dataset.n,1);prodSec(i)});
+  itEl.querySelector('.ml').onclick=()=>{(v[key]=v[key]||[{d:'',q:'',kg:''}]).push({d:'',q:'',kg:''});prodSec(i)}});
+ el.querySelector('.add').onclick=()=>{const pk=el.querySelector('.pick');pk.innerHTML='<form class="nf"><input placeholder="Name / Անուն"><select>'+PR.map((G,g)=>'<option value="'+g+'">'+esc(G[0])+'</option>').join('')+'</select><button>Add</button></form>';const f=pk.querySelector('form');f.onsubmit=e=>{e.preventDefault();const n=f.querySelector('input').value.trim();if(!n)return;PR[+f.querySelector('select').value][1].push(['🆕',n,null]);prodSec(i)}};deco(0)}
+
+function rawSec(i){const L=SEC[2][2],v=V[2]=V[2]||{};
+ el.innerHTML='<div class="hd"><button>← Back</button><span>'+DT+'</span></div><div class="body"><p class="pt">Raw materials</p><p class="ps">Stock at end of day <b>'+DT+'</b> · Մնացորդ <b>'+DT+'</b> օրվա վերջում</p>'+L.map((r,j)=>'<div class="rw" data-j="'+j+'"><div><b>'+esc(r[1])+'</b><small>'+esc(r[0])+'</small></div><input inputmode="decimal" placeholder="kg" value="'+esc(v[j]??'')+'"><em>kg</em>'+(r[0]=='🆕'?'<button class="x">✕</button>':'')+'</div>').join('')+'<button class="add">+ Add new raw / Ավելացնել հումք</button><div class="pick"></div></div><div class="foot"><button class="big ok">✓ Done</button></div>';
+ el.querySelector('.hd button').onclick=home;el.querySelector('.foot .ok').onclick=home;
+ el.querySelectorAll('.rw').forEach(r=>{const j=+r.dataset.j;r.querySelector('input').oninput=e=>{v[j]=e.target.value};const x=r.querySelector('.x');if(x)x.onclick=()=>{L.splice(j,1);const nv={};Object.keys(v).forEach(k=>{k=+k;if(k<j)nv[k]=v[k];else if(k>j)nv[k-1]=v[k]});V[2]=nv;rawSec(i)}});
+ el.querySelector('.add').onclick=()=>{const pk=el.querySelector('.pick');pk.innerHTML='<form class="nf"><input placeholder="Name / Անուն"><button>Add</button></form>';const f=pk.querySelector('form');f.querySelector('input').focus();f.onsubmit=e=>{e.preventDefault();const n=f.querySelector('input').value.trim();if(!n)return;L.push(['🆕',n]);rawSec(i)}};deco(2)}
+function deco(i){if(MODE!=='bar')return;const b=el.querySelector('.hd button');if(b)b.outerHTML='<b>Andik · Today</b>';const f=el.querySelector('.foot');f.insertAdjacentHTML('beforebegin','<nav class="nav">'+SEC.map((s,k)=>'<button data-k="'+k+'" class="'+(k===i?'on':'')+'">'+['🏭','📦','🧪'][k]+'<span>'+s[0].split(' ')[0]+'</span></button>').join('')+'</nav>');el.querySelectorAll('.nav button').forEach(n=>n.onclick=()=>sec(+n.dataset.k));const ok=f.querySelector('.ok');ok.textContent='Check & send';ok.onclick=summary}
+function sec(i){if(i===0)return prodSec(i);if(i===2)return rawSec(i);const L=SEC[i][2];const v=V[i]=V[i]||{};
+ el.innerHTML='<div class="hd"><button>← Back</button><span>'+DT+'</span></div><div class="body"><p class="pt">'+SEC[i][0]+'</p><p class="ps">'+SEC[i][1]+'</p>'+(L?L.map((r,j)=>{const lots=v[j]||[{q:'',d:''}];const t=lots.reduce((a,x)=>a+(parseFloat(String(x.q).replace(',','.'))||0),0);return'<div class="it" data-j="'+j+'"><div class="nm"><div><b>'+esc(r[1]||r[0])+'</b><small>'+esc(r[0])+'</small></div><div class="tot">Total<br><b class="tt">'+(t||'—')+'</b></div></div><div class="lots">'+lots.map((x,k)=>'<div class="lot"><input class="dt" data-k="'+k+'" data-f="d" placeholder="date dd/mm" value="'+esc(x.d)+'"><input inputmode="decimal" data-k="'+k+'" data-f="q" placeholder="qty" value="'+esc(x.q)+'">'+(k>0?'<button class="x" data-k="'+k+'" title="Remove">✕</button>':'<span></span>')+'</div>').join('')+'</div><button class="ml">+ another date</button>'+(r[0]=='🆕'?'<button class="rm">✕ remove item</button>':'')+'</div>'}).join('')+'<button class="add">+ Add new item / Ավելացնել ապրանք</button><div class="pick"></div>':'<div class="wait">List will be added when the owner sends the names.<br>Ցանկը կավելացվի։</div>')+'</div><div class="foot"><button class="big ok">✓ Done</button></div>';
+ el.querySelector('.hd button').onclick=home;el.querySelector('.foot .ok').onclick=home;
+ el.querySelectorAll('.it').forEach(it=>{const j=+it.dataset.j;it.querySelectorAll('input').forEach(n=>n.oninput=()=>{const l=v[j]=v[j]||[{q:'',d:''}];l[+n.dataset.k][n.dataset.f]=n.value;const t=l.reduce((a,x)=>a+(parseFloat(String(x.q).replace(',','.'))||0),0);it.querySelector('.tt').textContent=t||'—'});it.querySelectorAll('.x').forEach(x=>x.onclick=()=>{v[j].splice(+x.dataset.k,1);sec(i)});const rm=it.querySelector('.rm');if(rm)rm.onclick=()=>{L.splice(j,1);const nv={};Object.keys(v).forEach(k=>{k=+k;if(k<j)nv[k]=v[k];else if(k>j)nv[k-1]=v[k]});V[i]=nv;sec(i)};it.querySelector('.ml').onclick=()=>{(v[j]=v[j]||[{q:'',d:''}]).push({q:'',d:''});sec(i);const ins=el.querySelectorAll('.it[data-j="'+j+'"] .dt');ins[ins.length-1].focus()}});
+ const a=el.querySelector('.add');if(a)a.onclick=()=>{const pk=el.querySelector('.pick');pk.innerHTML='<form class="nf"><input placeholder="Name / Անուն"><button>Add</button></form>';const f=pk.querySelector('form');f.querySelector('input').focus();f.onsubmit=e=>{e.preventDefault();const n=f.querySelector('input').value.trim();if(!n)return;L.push(['🆕',n]);sec(i)}};deco(i)}
+function summary(){let h='<div class="sum"><b>Summary '+DT+'</b><h4>Production (kg by group)</h4>';const v0=V[0]||{};PR.forEach((G,g)=>{const t=G[1].reduce((a,it,j)=>a+(v0[g+'_'+j]||[]).reduce((b,l)=>b+kgOf(it,l),0),0);if(t)h+='<div><span>'+esc(G[0])+'</span><b>'+t.toFixed(1)+' kg</b></div>'});SEC.forEach((s,i)=>{if(!s[2]||i===0)return;if(i===2){const v=V[2]||{};h+='<h4>Raw materials — stock on '+DT+'</h4>'+s[2].map((r,j)=>v[j]?'<div><span>'+esc(r[1])+'</span><b>'+esc(v[j])+' kg</b></div>':'').join('');return}const v=V[i]||{};const k=Object.keys(v).filter(j=>v[j].some(x=>x.q!==''));h+='<h4>'+s[0]+'</h4>'+(k.length?k.map(j=>'<div><span>'+esc(s[2][j][1]||s[2][j][0])+'</span><b>'+v[j].filter(x=>x.q!=='').map(x=>esc(x.q)+(x.d?' ('+esc(x.d)+')':'')).join(' + ')+' = '+v[j].reduce((a,x)=>a+(parseFloat(String(x.q).replace(',','.'))||0),0)+'</b></div>').join(''):'<div>—</div>')});
+ el.querySelector('.body').innerHTML=h+'</div>';el.querySelector('.foot').innerHTML='<button class="big ok">✅ All correct / Ամեն ինչ ճիշտ է</button><button class="big no">✏️ Fix / Ուղղել</button>';
+ el.querySelector('.foot .ok').onclick=()=>{KHAQ.save();if(!KHAQ.send(payload()))return;el.querySelector('.body').innerHTML='<p style="padding:20px;font-size:18px">✅ Saved. Thank you!</p>';el.querySelector('.foot').innerHTML=''};el.querySelector('.foot .no').onclick=home}
+home();
+}
+</script>
+
+</html>

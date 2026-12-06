@@ -1,0 +1,36 @@
+/* ԽԱՔ Արտադրություն — общий слой Mini App: дата отчёта, черновик, отправка боту. Экраны не меняет. */
+(function(){
+const TG=window.Telegram&&window.Telegram.WebApp;
+if(TG){try{TG.ready();TG.expand();}catch(e){}}
+const qs=new URLSearchParams(location.search);
+const pad=n=>String(n).padStart(2,'0');
+/* дата отчёта по часам телефона: после полуночи (до 8:00) — ещё вчерашний день (решение владельца 06.12).
+   Дата из кнопки не используется: если ноутбук был выключен в 8:00, на старой кнопке осталась бы вчерашняя дата. */
+const t0=new Date(Date.now()-((new Date().getHours()<8)?8*3600e3:0));
+let iso=t0.getFullYear()+'-'+pad(t0.getMonth()+1)+'-'+pad(t0.getDate());
+if(/^\d{4}-\d{2}-\d{2}$/.test(qs.get('test')||''))iso=qs.get('test');
+const [Y,M,D]=iso.split('-');
+const K={date:iso,dt:D+'.'+M,tg:TG};
+const ls={get(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+K.ls=ls;
+let saver=null;
+K.onSave=f=>{saver=f};
+const save=()=>{if(saver)try{saver()}catch(e){}};
+document.addEventListener('input',()=>setTimeout(save,0),true);
+document.addEventListener('click',()=>setTimeout(save,0),true);
+document.addEventListener('submit',()=>setTimeout(save,0),true);
+document.addEventListener('change',()=>setTimeout(save,0),true);
+window.addEventListener('pagehide',save);
+document.addEventListener('visibilitychange',save);
+K.save=save;
+/* убрать старые черновики (старше 10 дней) */
+try{Object.keys(localStorage).forEach(k=>{const m=k.match(/_day_(\d{4}-\d{2}-\d{2})$/);if(m&&(new Date(iso)-new Date(m[1]))>864e6)localStorage.removeItem(k)})}catch(e){}
+K.send=function(obj){
+ obj.d=iso;obj.v_=1;
+ const s=JSON.stringify(obj);const bytes=new TextEncoder().encode(s).length;
+ if(bytes>4096){alert('Too much data ('+bytes+' bytes). Please call the owner. / Շատ տվյալ է, զանգահարեք։');return false}
+ if(TG&&TG.initData!==undefined&&TG.platform!=='unknown'){try{TG.sendData(s);return true}catch(e){alert('Error / Սխալ: '+e.message);return false}}
+ console.log('KHAQ send (not in Telegram):',s);window.__khaq_last=s;return true;
+};
+window.KHAQ=K;
+})();
