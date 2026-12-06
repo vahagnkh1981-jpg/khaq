@@ -30,7 +30,9 @@ K.send=function(obj){
  const s=JSON.stringify(obj);const bytes=new TextEncoder().encode(s).length;
  if(bytes>4096){alert('Too much data ('+bytes+' bytes). Please call the owner. / Շատ տվյալ է, զանգահարեք։');return false}
  if(TG&&TG.initData!==undefined&&TG.platform!=='unknown'){try{TG.sendData(s);return true}catch(e){alert('Error / Սխալ: '+e.message);return false}}
- console.log('KHAQ send (not in Telegram):',s);window.__khaq_last=s;return true;
+ window.__khaq_last=s;
+ if(qs.get('test')){console.log('KHAQ send (test):',s);return true}
+ alert('Not sent! Open this screen from the button in the Telegram bot @khaq_production_bot.\nՉի ուղարկվել։ Բացեք Telegram-ի բոտի կոճակից։');return false;
 };
 window.KHAQ=K;
 })();
