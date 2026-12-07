@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="khaq.js"></script>
+<title>Нано — сырьё (утверждено)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work. IDEA two phones: whole-day sheet vs big product buttons.
+   PICTURE the phones, live. COLOUR Telegram blue, green ok. TYPE system sans.
+   LAYOUT two phones side by side, stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f8,#0e1114);--ink:light-dark(#111,#eef1f4);--mut:light-dark(#5b6670,#9aa6b1);--blue:#2aabee;--ok:#1aa34a;--line:light-dark(#d9dee3,#2b333b);--card:light-dark(#fff,#171c21);--soft:light-dark(#eef6fc,#14232e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;padding:24px max(4vw,16px,env(safe-area-inset-left,0px));overflow-x:clip}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
+.lead{color:var(--mut);margin:0 0 22px;max-width:75ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:30px;max-width:900px}
+.col h2{font-size:20px;margin:0 0 4px}.col>p{margin:0 0 10px;color:var(--mut);font-size:15px}
+.pc{font-size:14px;margin-top:10px;display:grid;gap:4px}.pc .p::before{content:"+ ";color:var(--ok);font-weight:700}.pc .c::before{content:"− ";color:#d93a2b;font-weight:700}
+.phone{border:10px solid #111;border-radius:34px;height:700px;max-width:390px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;position:relative}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:700}
+.hd button{border:0;background:none;color:var(--blue);font:600 15px system-ui;cursor:pointer;padding:4px}
+.hd span{color:var(--blue)}
+.body{flex:1;overflow-y:auto;padding:4px 12px 12px}
+.sec{margin-top:12px}
+.sec h3{margin:0;padding:10px 12px;background:var(--blue);color:#fff;border-radius:10px 10px 0 0;font-size:17px;display:flex;justify-content:space-between}
+.sec .rows{border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;padding:0 10px}
+.it{display:grid;grid-template-columns:1fr 92px 34px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.it:last-child{border-bottom:0}
+.it span{font-size:15px;line-height:1.25}
+.it input{font:600 18px system-ui;padding:9px 6px;text-align:right;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.it em{font-style:normal;color:var(--mut);font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding-top:10px}
+.tile{border:0;border-radius:12px;min-height:96px;padding:9px;font:700 13px/1.2 system-ui;overflow-wrap:anywhere;hyphens:auto;color:#fff;background:var(--blue);cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.tile small{font:500 12px system-ui;opacity:.9}
+.tile.done{background:var(--ok)}
+.back{border:0;background:none;color:var(--blue);font:600 15px system-ui;padding:10px 0;cursor:pointer}
+.pt{font-size:22px;font-weight:700;margin:0 0 6px}
+.foot{padding:10px 12px;border-top:1px solid var(--line);display:grid;gap:8px}
+.big{border:0;border-radius:10px;padding:13px;font:600 16px system-ui;cursor:pointer}
+.ok{background:var(--ok);color:#fff}.no{background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.sum h4{margin:12px 0 4px}.sum div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:5px 0;font-size:15px}.sum b{white-space:nowrap}
+.add{margin:8px 0 0;width:100%;border:1px dashed var(--blue);background:none;color:var(--blue);border-radius:10px;padding:12px;font:600 15px system-ui;cursor:pointer}
+select,.nf input{font:16px system-ui;padding:10px;width:100%;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.nf{display:grid;grid-template-columns:1fr 80px;gap:6px;margin-top:8px}.nf button{grid-column:1/-1;border:0;background:var(--blue);color:#fff;border-radius:8px;padding:11px;font:600 15px system-ui}
+.pick{margin-top:8px}
+</style>
+<style>/* Mini App: экран телефона на весь экран */
+body{padding:0!important;overflow:hidden}
+body>h1,body>.lead,.col>h2,.col>p,.pc,.vg>div>h2,.vg>div>p{display:none!important}
+.grid,.vg,.wrap{display:block!important;max-width:none!important;gap:0!important}
+.phone{border:0!important;border-radius:0!important;max-width:none!important;height:100vh!important;height:100dvh!important}
+.sum h4{margin:12px 0 4px}.sum div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:5px 0;font-size:15px}.sum b{white-space:nowrap}
+</style>
+
+<h1>Нано — сырьё по массам</h1>
+<p class="lead">Утверждено 06.12.2026. 16 масс кнопками; в каждой — короткий список сырья, «+ Ընտրել հումքը» и «+ Ավելացնել նոր հումք». Числа условные.</p>
+<div class="grid">
+ <div class="col"><h2>17 масс большими кнопками</h2><p>Все 16 масс на одном экране. Нажали массу — открылся её список сырья, внизу «+ Ընտրել հումքը» и «+ Ավելացնել նոր հումք». Заполненная масса становится зелёной.</p><div class="phone" id="p3"></div>
+  <div class="pc"><div class="p">Сразу видно, что заполнено, а что нет</div><div class="p">На экране только один продукт — меньше путаницы</div><div class="c">Одно нажатие на продукт</div></div></div>
+</div>
+<script>
+{
+const P=[["ԹԹ մթերք", [["Կաթի փոշի անյուղ", "կգ"], ["Կաթնային յուղի փոխարինիչ Էկոլակտ", "կգ"], ["Համային հավելում (կայունացուցիչ)", "կգ"], ["XPL-2 200U - բակտերիալ մերան", "գր"], ["Սորբատ", "գր"], ["XPL-30 / 50U Բակտերիալ մերան", "գր"], ["Միկրոբակտերիալ մերանային կուլտուրաներ CYFLT 01 10 U Calza Clemente", "գր"], ["XPL-20 / 200U - Բակտերիալ մերան", "գր"], ["Միկրոբակտերիալ մերանային կուլտուրաներ STARTER 5 U SM-AR Dalton", "գր"], ["XPL-2 / 50U - Բակտերիալ մերան", "գր"], ["Միկրոբակտերիալ մերանային կուլտուրաներ STARTER 5 U SM-6 Dalton", "գր"], ["CHOOZIT SC 303 LYO 100 DCU (закваска)", "գր"], ["Բակտերիալ մակարդ քամած մածուն 10 U", "գր"]]], ["Թթվասեր", [["Կարագ", "կգ"], ["Կաթի փոշի անյուղ", "կգ"], ["Համային հավելում (կայունացուցիչ)", "կգ"], ["XPL-2 200U - բակտերիալ մերան", "գր"], ["Սորբատ", "գր"], ["Սառեցված սերուցք 50%", "կգ"], ["XPL-2 / 50U - Բակտերիալ մերան", "գր"], ["Միկրոբակտերիալ մերանային կուլտուրաներ STARTER 5 U SM-6 Dalton", "գր"], ["CHOOZIT SC 303 LYO 100 DCU (закваска)", "գր"]]], ["Ռեժան", [["Թարմ կաթ (անարատ)", "կգ"], ["Ռեժան (ստացված)", "կգ"], ["Զտած կաթ (մնացորդ)", "կգ"], ["Սորբատ", "գր"]]], ["Մածուն", [["Կաթի փոշի անյուղ", "կգ"], ["Սորբատ", "գր"], ["Կարագ", "կգ"], ["Բակտերիալ մակարդ 50 U մածուն", "գր"], ["Կաթնային յուղի փոխարինիչ Էկոլակտ", "կգ"], ["Թարմ կաթ (անարատ)", "կգ"], ["Միկրոբակտերիալ մերանային կուլտուրաներ STARTER 5 U SM-6 Dalton", "գր"], ["Բակտերիալ մակարդ քամած մածուն 10 U", "գր"], ["Բակտերիալ մակարդ քամած մածուն 50 U", "գր"], ["Զտած կաթ", "կգ"]]], ["Քամած մածուն", [["Կաթի փոշի անյուղ", "կգ"], ["Բակտերիալ մակարդ քամած մածուն 50 U", "գր"], ["Սորբատ", "գր"], ["Թարմ կաթ (անարատ)", "կգ"], ["Միկրոբակտերիալ մերանային կուլտուրաներ STARTER 5 U SM-6 Dalton", "գր"], ["Բակտերիալ մակարդ 50 U մածուն", "գր"], ["Բակտերիալ մակարդ թան 50 U", "գր"]]], ["Յոգուրտ դեղձ", [["Կարագ", "կգ"], ["Կաթի փոշի անյուղ", "կգ"], ["Օսլա եգիպտացորենի", "կգ"], ["Ժելատին 200 bloom", "կգ"], ["Արոմատիզատոր ելակ (Բուրմունք ելակ 100.013)", "գր"], ["Շաքարավազ", "կգ"], ["Մրգային միջուկ դեղձ", "կգ"], ["Premium 6 200U - բակտերալ մերան", "գր"], ["Սորբատ", "գր"], ["Ս/Ն Կարմին Էքստրակտ 02005 E120", "գր"], ["Մրգային միջուկ հապալաս", "կգ"], ["Արոմատիզատոր դեղձ (Բուրմունք Դեղձ 50400503)", "գր"], ["Ներկանյութ (ընդհանուր)", "գր"], ["Մրգային միջուկ ելակ", "կգ"], ["Բնական ներկանյութ Աննատո 1.1% /01004/", "գր"], ["Միկրոբակտերիալ մերանային կուլտուրաներ STARTER 10 U SM-AR Dalton", "գր"]]], ["Յոգուրտ ելակ", [["Կարագ", "կգ"], ["Կաթի փոշի անյուղ", "կգ"], ["Օսլա եգիպտացորենի", "կգ"], ["Ժելատին 200 bloom", "կգ"], ["Շաքարավազ", "կգ"], ["Սորբատ", "գր"], ["Արոմատիզատոր դեղձ (Բուրմունք Դեղձ 50400503)", "գր"], ["Մրգային միջուկ ելակ", "կգ"], ["Մրգային միջուկ դեղձ", "կգ"], ["Միկրոբակտերիալ մերանային կուլտուրաներ CYFLT 01 10 U Calza Clemente", "գր"], ["Ս/Ն Կարմին Էքստրակտ 02005 E120", "գր"], ["Premium 6 200U - բակտերալ մերան", "գր"]]], ["Յոգուրտ հապալաս", []], ["Կաթնաշոռ", [["Կաթի փոշի անյուղ", "կգ"], ["Կաթնային յուղի փոխարինիչ Էկոլակտ", "կգ"], ["Թարմ կաթ (անարատ)", "կգ"], ["Սեր 50%", "կգ"], ["Զտած կաթ", "կգ"]]], ["Կաթնաշոռային մթերք", [["Կաթի փոշի անյուղ", "կգ"], ["Կաթնային յուղի փոխարինիչ Էկոլակտ", "կգ"], ["CHN-19 50U բակտերալ մերան 713582", "գր"], ["Թարմ կաթ (անարատ)", "կգ"], ["Զտած կաթ", "կգ"], ["Սորբատ", "գր"], ["Կալցիումի քլորիդ", "գր"]]], ["Կաթ", [["Կարագ", "կգ"], ["Կաթի փոշի անյուղ", "կգ"], ["Վանիլին", "գր"], ["Կալցիումի քլորիդ", "գր"]]], ["Թան", [["Կաթի փոշի անյուղ", "կգ"], ["Կաթնային յուղի փոխարինիչ Էկոլակտ", "կգ"], ["Կերակրի աղ", "կգ"], ["Սորբատ", "գր"], ["Բակտերիալ մակարդ թան 50 U", "գր"], ["Թարմ կաթ (անարատ)", "կգ"], ["Միկրոբակտերիալ մերանային կուլտուրաներ CYFLT 01 10 U Calza Clemente", "գր"], ["Բակտերիալ մակարդ քամած մածուն 10 U", "գր"]]], ["Պանիր Լոռի", []], ["Պանիր Չանախ", []], ["Պանրային արտ.", []], ["Սեր / զտած կաթ", []]];
+const ALL=[["Կաթի փոշի անյուղ", "կգ"], ["Կաթնային յուղի փոխարինիչ Էկոլակտ", "կգ"], ["Թարմ կաթ (անարատ)", "կգ"], ["Զտած կաթ", "կգ"], ["Սեր 50%", "կգ"], ["Սառեցված սերուցք 50%", "կգ"], ["Կարագ", "կգ"], ["Համային հավելում (կայունացուցիչ)", "կգ"], ["Շաքարավազ", "կգ"], ["Օսլա եգիպտացորենի", "կգ"], ["Ժելատին 200 bloom", "կգ"], ["Ժելատին 160 bloom", "կգ"], ["Մրգային միջուկ ելակ", "կգ"], ["Մրգային միջուկ դեղձ", "կգ"], ["Մրգային միջուկ հապալաս", "կգ"], ["Արոմատիզատոր ելակ (Բուրմունք ելակ 100.013)", "գր"], ["Արոմատիզատոր դեղձ (Բուրմունք Դեղձ 50400503)", "գր"], ["Արոմատիզատոր հապալաս", "գր"], ["Արոմատիզատոր հաղարջ (Բուրմունք \"Սև հաղարջ\")", "գր"], ["Ներկանյութ (ընդհանուր)", "գր"], ["Բնական ներկանյութ Աննատո 1.1% /01004/", "գր"], ["Ս/Ն Կարմին Էքստրակտ 02005 E120", "գր"], ["XPL-2 200U - բակտերիալ մերան", "գր"], ["CHN-19 50U բակտերալ մերան 713582", "գր"], ["Premium 6 200U - բակտերալ մերան", "գր"], ["XPL-1 / 50U - Բակտերիալ մերան", "գր"], ["CHY-MAX M 1000/1L հեղուկ շրդանաֆերմենտ", "գր"], ["XPL-30 / 50U Բակտերիալ մերան", "գր"], ["XPL-20 / 200U - Բակտերիալ մերան", "գր"], ["XPL-2 / 50U - Բակտերիալ մերան", "գր"], ["CHY-MAX M 1000/20L հեղուկ շրդանաֆերմենտ", "գր"], ["Բակտերիալ մակարդ 50 U մածուն", "գր"], ["Բակտերիալ մակարդ քամած մածուն 10 U", "գր"], ["Բակտերիալ մակարդ քամած մածուն 50 U", "գր"], ["Բակտերիալ մակարդ թան 50 U", "գր"], ["Միկրոբակտերիալ մերանային կուլտուրաներ CYFLT 01 10 U Calza Clemente", "գր"], ["Միկրոբակտերիալ մերանային կուլտուրաներ STARTER 5 U SM-AR Dalton", "գր"], ["Միկրոբակտերիալ մերանային կուլտուրաներ STARTER 5 U SM-6 Dalton", "գր"], ["Միկրոբակտերիալ մերանային կուլտուրաներ STARTER 10 U SM-AR Dalton", "գր"], ["Միկրոբակտերիալ մերանային կուլտուրաներ CYFLT 02 10 U Calza Clemente", "գր"], ["Միկրոբակտերիալ մերանային կուլտուրաներ CYFLT 01 20 U Calza Clemente", "գր"], ["CHOOZIT SC301 LYO 100 DCU (закваска)", "գր"], ["CHOOZIT SC 303 LYO 100 DCU (закваска)", "գր"], ["CHOOZIT SC 304 LYO 100 DCU (закваска)", "գր"], ["YO-MIX T11 LYO 100 DCU (закваска)", "գր"], ["YO-MIX T12 LYO 100 DCU (закваска)", "գր"], ["Կալցիումի քլորիդ", "գր"], ["Կերակրի աղ", "կգ"], ["Սորբատ", "գր"], ["Լիմոնաթթու", "գր"], ["Վանիլին", "գր"], ["Վանիլին 1942", "գր"], ["պերեկիս", "գր"], ["կալցի", "կգ"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DT=KHAQ.dt;
+const BASE=P.map(p=>p[1].length),ABASE=ALL.length;
+{const ex=KHAQ.ls.get('khaq_nano_rawT_lists',null);if(ex){(ex.all||[]).forEach(a=>{if(!ALL.some(b=>b[0]==a[0]))ALL.push(a)});(ex.p||[]).forEach((l,i)=>{if(P[i])l.forEach(a=>{if(!P[i][1].some(b=>b[0]==a[0]||b[0]==a[0]+' 🆕'))P[i][1].push(a)})})}}
+const rows=(v,i)=>P[i][1].map((r,j)=>'<label class="it"><span>'+esc(r[0])+'</span><input inputmode="decimal" data-i="'+i+'" data-j="'+j+'" value="'+esc((v[i]||{})[j]??'')+'" placeholder="0"><em>'+r[1]+'</em></label>').join('');
+const wire=(root,v,cb)=>root.querySelectorAll('input[data-i]').forEach(n=>n.oninput=()=>{(v[n.dataset.i]=v[n.dataset.i]||{})[n.dataset.j]=n.value;cb&&cb()});
+const filled=(v,i)=>Object.values(v[i]||{}).some(x=>x!=='');
+function summary(el,v,back){let h='<div class="sum"><b>Ամփոփում '+DT+'</b>';P.forEach((p,i)=>{const o=v[i]||{},k=Object.keys(o).filter(j=>o[j]!=='');h+='<h4>'+esc(p[0])+'</h4>'+(k.length?k.map(j=>'<div><span>'+esc(p[1][j][0])+'</span><b>'+esc(o[j])+' '+p[1][j][1]+'</b></div>').join(''):'<div><span>— չի գրված</span></div>')});
+ el.querySelector('.body').innerHTML=h+'</div>';el.querySelector('.foot').innerHTML='<button class="big ok">✅ Ամեն ինչ ճիշտ է</button><button class="big no">✏️ Ուղղել</button>';
+ el.querySelector('.ok').onclick=()=>{KHAQ.save();if(!KHAQ.send(payload()))return;el.querySelector('.body').innerHTML='<p style="padding:20px;font-size:18px">✅ '+DT+' — պահված է։ Շնորհակալություն։</p>';el.querySelector('.foot').innerHTML=''};el.querySelector('.no').onclick=back}
+/* 2 */
+const e2=document.getElementById('p3'),v2=KHAQ.ls.get('khaq_nano_rawT_day_'+KHAQ.date,{});
+KHAQ.onSave(()=>{KHAQ.ls.set('khaq_nano_rawT_day_'+KHAQ.date,v2);KHAQ.ls.set('khaq_nano_rawT_lists',{p:P.map((p,i)=>p[1].slice(BASE[i])),all:ALL.slice(ABASE)})});
+const payload=()=>{const v={},x={};P.forEach((p,i)=>{const o=v2[i]||{};Object.keys(o).forEach(j=>{if(String(o[j]).trim()!==''&&+j<p[1].length)(v[i]=v[i]||{})[j]=String(o[j]).trim()});const ext=p[1].slice(BASE[i]);if(ext.length)x[i]=ext.map(a=>{const nw=/ 🆕$/.test(a[0]);const nm=a[0].replace(/ 🆕$/,'');const ai=ALL.findIndex((b,k)=>k<ABASE&&b[0]==nm);return nw||ai<0?[nm,a[1],1]:ai})});return{s:'nano_raw',t:1,v,x}};
+function home(){e2.innerHTML='<div class="hd">Հումք<span>'+DT+'</span></div><div class="body"><div class="tiles">'+P.map((p,i)=>'<button class="tile'+(filled(v2,i)?' done':'')+'" data-i="'+i+'">'+esc(p[0])+'<small>'+(filled(v2,i)?'✓ լրացված':(p[1].length?p[1].length+' տող':'+ Ընտրել հումքը'))+'</small></button>').join('')+'</div></div><div class="foot"><button class="big ok">Ստուգել և ուղարկել</button></div>';
+ e2.querySelectorAll('.tile').forEach(t=>t.onclick=()=>prod(+t.dataset.i));e2.querySelector('.foot .ok').onclick=()=>summary(e2,v2,home)}
+function prod(i){e2.innerHTML='<div class="hd"><button>← Ետ</button><span>'+DT+'</span></div><div class="body"><p class="pt">'+esc(P[i][0])+'</p>'+rows(v2,i)+'<button class="add a1">+ Ընտրել հումքը</button><button class="add a2">+ Ավելացնել նոր հումք</button><div class="pick"></div>'+'</div><div class="foot"><button class="big ok">✓ Պատրաստ է</button></div>';wire(e2,v2);e2.querySelector('.hd button').onclick=home;const pk=e2.querySelector('.pick');
+e2.querySelector('.a1').onclick=()=>{const have=new Set(P[i][1].map(x=>x[0]));pk.innerHTML='<select><option value="">Ընտրեք հումքը…</option>'+ALL.filter(a=>!have.has(a[0])).map(a=>'<option>'+esc(a[0])+'</option>').join('')+'</select>';pk.querySelector('select').onchange=e=>{const a=ALL.find(a=>a[0]==e.target.value);if(!a)return;P[i][1].push(a);prod(i);const ins=e2.querySelectorAll('.it input');ins[ins.length-1].focus()}};
+e2.querySelector('.a2').onclick=()=>{pk.innerHTML='<form class="nf"><input placeholder="Հումքի անունը"><select><option>կգ</option><option>գր</option><option>հատ</option><option>լ</option></select><button>Ավելացնել</button></form>';const f=pk.querySelector('form');f.querySelector('input').focus();f.onsubmit=e=>{e.preventDefault();const n=f.querySelector('input').value.trim();if(!n)return;const u=f.querySelector('select').value;P[i][1].push([n+' 🆕',u]);ALL.push([n,u]);prod(i);const ins=e2.querySelectorAll('.it input');ins[ins.length-1].focus()}};e2.querySelector('.foot .ok').onclick=home}
+home();
+}
+</script>
+
+</html>
