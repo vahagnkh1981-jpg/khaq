@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="hy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<script src="https://telegram.org/js/telegram-web-app.js"></script><script src="khaq.js"></script>
+<title>Կաթի табло — Нано (ТЕСТ: продукты сдатчикам)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work. IDEA four phones, four interfaces for the same milk-intake data.
+   PICTURE the phones, live. COLOUR Telegram blue, green ok, red warning. TYPE system sans.
+   LAYOUT 2x2 phones on laptop, one column on phone, each with pros/cons under it */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f8,#0e1114);--ink:light-dark(#111,#eef1f4);--mut:light-dark(#5b6670,#9aa6b1);--blue:#2aabee;--ok:#1aa34a;--bad:#d93a2b;--line:light-dark(#d9dee3,#2b333b);--card:light-dark(#fff,#171c21);--soft:light-dark(#eef6fc,#14232e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;padding:24px max(4vw,16px,env(safe-area-inset-left,0px));overflow-x:clip}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
+.lead{color:var(--mut);margin:0 0 22px;max-width:75ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:34px 28px;max-width:1240px}
+.col h2{font-size:20px;margin:0 0 4px}.col>p{margin:0 0 10px;color:var(--mut);font-size:15px}
+.pc{font-size:14px;margin-top:10px;display:grid;gap:4px}.pc .p::before{content:"+ ";color:var(--ok);font-weight:700}.pc .c::before{content:"− ";color:var(--bad);font-weight:700}
+.phone{border:10px solid #111;border-radius:34px;height:680px;max-width:390px;overflow:hidden;position:relative;background:var(--card);display:flex;flex-direction:column}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px}
+.hd span{color:var(--blue)}
+.top{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:7px 10px;background:var(--soft);border-bottom:1px solid var(--line)}
+.top div{display:grid;font-size:12px;color:var(--mut)}.top b{font-size:15px;color:var(--ink);white-space:nowrap}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.seg button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:7px;font:600 14px system-ui;cursor:pointer}
+.seg button.cur{background:var(--blue);color:#fff;border-color:var(--blue)}
+.body{flex:1;overflow:auto;position:relative}
+.bt{border:0;border-radius:10px;padding:12px;font:600 15px system-ui;cursor:pointer;background:var(--ok);color:#fff;margin:8px 10px 10px}
+input.n{font:600 16px system-ui;padding:7px 5px;text-align:right;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);width:100%}
+/* A cards */
+.cd{border:1px solid var(--line);border-radius:10px;padding:8px;margin:8px 10px}.cd.has{border-color:var(--ok)}
+.cd h4{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;gap:8px}.cd h4 b{color:var(--ok);white-space:nowrap}.cd h4 i,td.d i{font-style:normal}td.d{text-align:right;font-weight:600}
+.cd .g4 input.n{font-size:19px;padding:10px 6px}.cd h4{font-size:17px}
+.g4 label{font-size:13px!important}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.g4 label{display:grid;font-size:12px;color:var(--mut)}
+/* B table */
+table{border-collapse:separate;border-spacing:0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:3px;white-space:nowrap}
+th{position:sticky;top:0;background:var(--card);z-index:2;font-size:12px;color:var(--mut);padding:6px 3px}
+td:first-child,th:first-child{position:sticky;left:0;background:var(--card);z-index:1;max-width:118px;overflow:hidden;text-overflow:ellipsis;font-size:13px;padding-left:8px}
+th:first-child{z-index:3}
+td input.n{width:62px;padding:6px 4px;font-size:15px}
+td.s{font-weight:600;color:var(--ok);text-align:right;padding-right:8px}
+tr.sub td{background:var(--soft);font-weight:700}
+/* C step */
+.st{padding:14px;display:flex;flex-direction:column;gap:10px;height:100%}
+.st .who{font-size:22px;font-weight:700;line-height:1.2}.st .no{color:var(--mut);font-size:13px}
+.st .main{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st .main label{display:grid;font-size:13px;color:var(--mut)}
+.st .main input{font-size:26px;padding:10px}
+.st details{font-size:14px;color:var(--mut)}.st details .g4{margin-top:6px}
+.st .money{font-size:18px;font-weight:700;color:var(--ok)}
+.nav{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:auto}
+.nav button{border:0;border-radius:10px;padding:14px;font:600 16px system-ui;cursor:pointer;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.nav button.go{background:var(--blue);color:#fff;border:0}
+.dots{display:flex;flex-wrap:wrap;gap:4px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.f{background:var(--ok)}.dots i.c{outline:2px solid var(--blue)}
+/* D list + sheet */
+.ln{display:flex;justify-content:space-between;gap:8px;padding:12px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.ln b{white-space:nowrap}.ln small{display:block;color:var(--mut);font-size:12px}
+.ln .e{color:var(--mut);font-weight:400}
+.sh{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -6px 20px #0003;padding:12px;transform:translateY(105%);transition:transform .2s;z-index:5}
+.sh.on{transform:none}
+.sh h4{margin:0 0 8px;display:flex;justify-content:space-between}
+.sh .big{font-size:24px;padding:10px}
+@media(prefers-reduced-motion:reduce){.sh{transition:none}}
+.tot{display:flex;justify-content:space-between;gap:6px;padding:7px 12px;border-top:1px solid var(--line);font-size:14px;align-items:center}
+.tot input{width:80px}
+.ad{padding:4px 10px;border-top:1px solid var(--line)}
+.add{width:100%;border:1px dashed var(--blue);background:none;color:var(--blue);border-radius:9px;padding:8px;font:600 14px system-ui;cursor:pointer}
+[hidden]{display:none!important}
+.af{display:flex;gap:6px}.af input{flex:1;font:16px system-ui;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.af button{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:0 12px;font:600 14px system-ui}
+.bad{color:var(--bad)}.good{color:var(--ok)}
+</style>
+<style>/* Mini App: экран телефона на весь экран */
+body{padding:0!important;overflow:hidden}
+body>h1,body>.lead,.col>h2,.col>p,.pc,.vg>div>h2,.vg>div>p{display:none!important}
+.grid,.vg,.wrap{display:block!important;max-width:none!important;gap:0!important}
+.phone{border:0!important;border-radius:0!important;max-width:none!important;height:100vh!important;height:100dvh!important}
+.sum h4{margin:12px 0 4px}.sum div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:5px 0;font-size:15px}.sum b{white-space:nowrap}
+
+.prb{display:block;width:100%;margin-top:7px;border:1px dashed var(--blue);background:none;color:var(--blue);border-radius:8px;padding:8px;font:600 14px system-ui;cursor:pointer}
+.prb.on{border-style:solid;background:var(--soft)}
+.psh{position:absolute;inset:0;background:var(--card);z-index:9;display:flex;flex-direction:column}
+.phd{padding:10px 12px;border-bottom:1px solid var(--line);display:grid;gap:4px}.phd b{font-size:17px}.phd small{color:var(--mut)}
+.pf{font:16px system-ui;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.pls{flex:1;overflow:auto}.pli{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.pli input{width:62px;flex:none;padding:6px 4px}.pli span{flex:1}.pli .ps{width:64px;text-align:right;font-size:13px;color:var(--ok)}
+.plh{display:flex;gap:8px;padding:4px 12px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--line)}.plh span:first-child{flex:1}.plh span:not(:first-child){width:62px;text-align:center}.plh span:last-child{width:64px;text-align:right}.pli.on{background:var(--soft);font-weight:600}
+.pft{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 0 0 12px;border-top:1px solid var(--line)}.pft .bt{margin:8px 10px}
+.sum .psum{color:var(--blue);font-size:14px;border-bottom:1px solid var(--line)}
+</style>
+
+<h1>Կաթի ընդունում — утверждённое табло</h1>
+<p class="lead">Оба экрана работают. У каждого сдатчика, в том числе у нового, есть свой «կշեռք, կգ», и рядом сразу видно +/− против литров. Внизу у каждого поля есть общий «Ընդ. կշեռք». Если его не вписать, бот сложит веса сдатчиков. Сверху итоги дня: литры, вес, жир, сумма. Числа условные.</p>
+<div class="grid" id="grid"></div>
+<script>
+{
+const G=[["Քաղցրաշեն",["Ավդոյան Գոգո","Թոռն Համլետի Խալիթյան","Ալի Քարամի Կասոյան","Ֆայզո Խալիցյան","Հասան Քարամի Կասոյան","Արամ Մանուկի Մկրտչյան","Յուրա Մաքիթի Ավդոյան","Սուրիկ Մաքիթի Ավդոյան","Արմեն Գյորգյան","Արամ Գեղամի Խալաթյան"]],["Առաքելի ցանկ",["Ժուլիետա Գրիգորյան","Մստո Արայի Մստոյան","Նորայր Բարսեղի Գեսյան","Արմեն Կամոյի Չոբանյան","Արմեն Մահմեդի Թամոյան","Սիաբանդ Մնդոյի Բաքոյան","Արկադի Գրիշայի Քրոյան","Գյորգ Վահանի Ստեփանյան","Զորիկ Շիրինի Սյոյան","Թերեզ Գոգոյի Ֆարզյան","Ձիար Շամիրի Մստոյան","Հայկ Գագիկի Ներսիսյան","Միհեր Մաքիթի Քոչոյան","Զրբա Թամոյան","Վահո Կանաչուտ","Օմար Ավդոյան","Մարիամ Ամոյի Մուրադյան","Սյո Սուրիկի Սյոյան","Գոգո Թամոյան","Ալիկ Սյոյան"]]];
+const PRD=["Թթվասեր մթ 200գ", "Թթվասեր մթ 400գ", "Թթվասեր մթ 700 գր", "Թթվասեր մթ խաշ", "Թթվասեր մթ 4.5կգ", "Բանկա 500գ. Սուսան", "Թթվասեր մթ սպ 1000գ", "Թթվասեր 400գ", "Թթվասեր 900գ", "Թթվասեր 3 կգ", "Մծ 500 գր", "Մծ կգ դ", "Մծ 1800գ", "Մծ 1 կգ սպ․", "ՄԱծուն դույլ", "Քմ 450գ.", "Քմ 1 կգ", "Քմ դույլ", "Կաթն 200գ", "Կաթն 1 կգ", "Կաթն դույլ", "Էժան կաթնաշոռ", "Թան 0,5լ", "Ակռ.", "Կաթ 2լ", "Կաթ 1լ", "Կաթի պակետ", "Հորած պ դույլ", "Հորած վակում", "Յոգուրտ 1կգ ելակ", "Յոգուրտ 1կգ դեղձ", "Յոգուրտ 350գր. Ելակ", "Յոգուրտ 350գր. Դեղձ", "Յոգուրտ 350գր. Հապալաս", "Յոգուրտ 95գ ելակ", "Յոգուրտ 95գ դեղձ", "Թան 2լ հատ", "Ռեժան", "Թան 230մլ", "Ակռ. 230մլ", "Մածնաբրդոշ"];
+const PRN='🛒 Վերցրած ապրանք';
+const PQ=x=>typeof x=='object'&&x?x:{q:x};
+const prCnt=o=>Object.values(o||{}).reduce((a,x)=>a+num(PQ(x).q),0);
+const prSum=o=>Object.values(o||{}).reduce((a,x)=>a+num(PQ(x).q)*num(PQ(x).p),0);
+const CENY={};/* цены по умолчанию (дадим владельцу заполнить); последняя цена Նանո запоминается на телефоне */
+const CN=KHAQ.ls.get('khaq_pr_ceny',{});
+const prLbl=o=>prCnt(o)?' · '+prCnt(o)+' հատ'+(prSum(o)?' · '+fmt(prSum(o))+' ֏':''):'';
+const F=[["k","կաթ, լ"],["w","կշեռք, կգ"],["y","յուղ %"],["p","գին"],["s","սամո"],["j","ջուր"],["t","թթու"],["tp","թթու գին"]];
+const V=[["Нано — приём молока (утверждено 06.12.2026)","Карточки: у каждого сдатчика 8 активных полей, вес и +/−, сумма. Новый сдатчик — в конец списка.",[],[],A]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>parseFloat(String(v||'').replace(',','.'))||0;
+const money=o=>num(o.k)*num(o.p)+num(o.t)*num(o.tp);
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+const pd=o=>{if(!num(o.w)||!num(o.k))return'';const d=num(o.w)-num(o.k);return'<i class="'+(Math.abs(d)>num(o.k)*.01?'bad':'good')+'">'+(d>0?'+':'')+d.toFixed(1)+'</i> · '};
+const seed=()=>({0:{0:{k:'52',w:'53.4',y:'3.6',p:'200'},1:{k:'44',w:'44.2',y:'3.8',p:'210'},3:{k:'38',y:'3.4',p:'200',t:'5',tp:'150'}},1:{2:{k:'61',y:'3.5',p:'200'}}});
+const R=st=>G[st.g][1].concat(st.x[st.g]);
+const inp=(f,v,cls)=>'<input class="n '+(cls||'')+'" inputmode="decimal" data-f="'+f+'" value="'+esc(v??'')+'">';
+function shell(el,st,bodyFn){
+ const top=()=>{let k=0,w=0,m=0,fy=0;[0,1].forEach(i=>{const iw=Object.values(st.v[i]).reduce((a,o)=>a+num(o.w),0);w+=num(st.w[i])||iw;Object.values(st.v[i]).forEach(o=>{k+=num(o.k);m+=money(o);fy+=num(o.k)*num(o.y)})});el.querySelector('.top').innerHTML='<div>Ընդ. կաթ<b>'+k.toFixed(1)+' լ</b></div><div>Ընդ. կշեռք<b>'+w.toFixed(1)+' կգ</b></div><div>Միջ. յուղ<b>'+(k?(fy/k).toFixed(2):'—')+'%</b></div><div>Գումար<b>'+fmt(m)+' ֏</b></div>'};
+ const tot=()=>{const vs=Object.values(st.v[st.g]),s=vs.reduce((a,o)=>a+num(o.k),0),iw=vs.reduce((a,o)=>a+num(o.w),0),tw=num(st.w[st.g]),w=tw||iw,d=tw?tw-s:vs.reduce((a,o)=>a+(num(o.w)?num(o.w)-num(o.k):0),0);el.querySelector('.tsum').textContent=s.toFixed(1)+' լ';el.querySelector('.w').placeholder=iw?iw.toFixed(1):'կգ';const pm=el.querySelector('.pm');pm.textContent=w?(d>0?'+':'')+d.toFixed(1):'—';pm.className='pm '+(w?(s&&Math.abs(d)>s*.01?'bad':'good'):'')};
+ el.innerHTML='<div class="hd">Կաթի ընդունում<span>'+KHAQ.dt+'</span></div><div class="top"></div><div class="seg">'+G.map((x,i)=>'<button data-i="'+i+'">'+esc(x[0])+'</button>').join('')+'</div><div class="body"></div><div class="ad"><button class="add">+ Նոր մթերող</button><form class="af" hidden><input class="an" placeholder="Անուն Ազգանուն"><button>Ավելացնել</button></form></div><div class="tot"><span>Ընդ. <b class="tsum"></b></span><span>Ընդ. կշեռք <input class="n w" inputmode="decimal"></span><span>+/− <b class="pm"></b></span></div><button class="bt">Ստուգել և ուղարկել</button>';
+ const seg=()=>el.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('cur',+b.dataset.i==st.g));
+ el.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{st.g=+b.dataset.i;st.c=0;seg();el.querySelector('.w').value=st.w[st.g]||'';draw()});
+ el.querySelector('.w').oninput=e=>{st.w[st.g]=e.target.value;tot()};
+ el.querySelector('.bt').onclick=()=>{KHAQ.save();milkSum(el,st,bodyFn)};
+ st.upd=()=>{top();tot()};
+ const ab=el.querySelector('.add'),af=el.querySelector('.af');ab.onclick=()=>{ab.hidden=true;af.hidden=false;af.querySelector('input').focus()};af.onsubmit=e=>{e.preventDefault();const v=af.querySelector('input').value.trim();if(v){st.x[st.g].push(v);if(bodyFn===C)st.c=R(st).length-1;draw();const b=el.querySelector('.body');b.scrollTop=1e6}af.querySelector('input').value='';af.hidden=true;ab.hidden=false};
+ const draw=()=>{bodyFn(el.querySelector('.body'),st);st.upd()};seg();draw();
+}
+function bind(root,st,o,after){root.querySelectorAll('input[data-f]').forEach(n=>n.oninput=()=>{o()[n.dataset.f]=n.value;after&&after(n);st.upd()})}
+function A(b,st){b.innerHTML=R(st).map((n,j)=>{const o=st.v[st.g][j]||{};return'<div class="cd'+(num(o.k)?' has':'')+'" data-j="'+j+'"><h4><span>'+esc(n)+'</span><b>'+pd(o)+(money(o)?fmt(money(o))+' ֏':'')+'</b></h4><div class="g4">'+F.map(f=>'<label>'+f[1]+inp(f[0],o[f[0]])+'</label>').join('')+'</div><button type="button" class="prb'+(prCnt(PRG(st)[j])?' on':'')+'" data-j="'+j+'">'+PRN+prLbl(PRG(st)[j])+'</button></div>'}).join('');
+ b.querySelectorAll('.prb').forEach(x=>x.onclick=()=>prSheet(b,st,+x.dataset.j));
+ b.querySelectorAll('.cd').forEach(cd=>{const j=+cd.dataset.j;bind(cd,st,()=>st.v[st.g][j]=st.v[st.g][j]||{},()=>{const o=st.v[st.g][j];cd.querySelector('b').innerHTML=pd(o)+(money(o)?fmt(money(o))+' ֏':'');cd.classList.toggle('has',!!num(o.k))})})}
+function PRG(st){st.pr=st.pr||{0:{},1:{}};st.pr[st.g]=st.pr[st.g]||{};return st.pr[st.g]}
+function prSheet(b,st,j){const ph=b.closest('.phone');let sh=ph.querySelector('.psh');if(!sh){sh=document.createElement('div');sh.className='psh';ph.appendChild(sh)}
+ const pg=PRG(st),o=pg[j]=pg[j]||{};
+ sh.innerHTML='<div class="phd"><b>'+esc(R(st)[j])+'</b><small>'+PRN+' · '+KHAQ.dt+'</small><input class="pf" placeholder="🔍 Որոնել"></div><div class="plh"><span>Ապրանք</span><span>Գին ֏</span><span>Քանակ</span><span>Գումար</span></div><div class="pls">'+PRD.map((p,i)=>{const x=PQ(o[i]);const pr=x.p??CN[p]??CENY[p]??'';return'<div class="pli'+(num(x.q)?' on':'')+'" data-n="'+esc(p.toLowerCase())+'" data-i="'+i+'"><span>'+esc(p)+'</span><input class="n pcn" inputmode="decimal" value="'+esc(pr)+'" placeholder="֏"><input class="n pq" inputmode="decimal" value="'+esc(x.q??'')+'" placeholder="հատ"><b class="ps">'+(num(x.q)*num(pr)?fmt(num(x.q)*num(pr)):'')+'</b></div>'}).join('')+'</div><div class="pft"><span class="ptot"></span><button type="button" class="bt pok">✓ Պատրաստ է</button></div>';
+ sh.hidden=false;
+ const tt=()=>{sh.querySelector('.ptot').textContent='Ընդ. '+prCnt(o)+' հատ · '+fmt(prSum(o))+' ֏'};tt();
+ sh.querySelectorAll('.pli').forEach(r=>{const i=r.dataset.i,c=r.querySelector('.pcn'),q=r.querySelector('.pq');r.querySelectorAll('input').forEach(n=>n.oninput=()=>{const qv=q.value.trim(),cv=c.value.trim();if(qv)o[i]={q:qv,p:cv};else delete o[i];if(n===c&&cv){CN[PRD[i]]=cv;KHAQ.ls.set('khaq_pr_ceny',CN)}r.querySelector('.ps').textContent=num(qv)*num(cv)?fmt(num(qv)*num(cv)):'';r.classList.toggle('on',!!num(qv));tt()})});
+ sh.querySelector('.pf').oninput=e=>{const q=e.target.value.trim().toLowerCase();sh.querySelectorAll('.pli').forEach(l=>l.hidden=q&&!l.dataset.n.includes(q))};
+ sh.querySelector('.pok').onclick=()=>{if(!prCnt(o))delete pg[j];sh.hidden=true;KHAQ.save();const sc=b.scrollTop;A(b,st);b.scrollTop=sc}}
+function B(b,st){const rows=R(st);b.innerHTML='<table><thead><tr><th>Անուն</th>'+F.map(f=>'<th>'+f[1]+'</th>').join('')+'<th>+/−</th><th>֏</th></tr></thead><tbody>'+rows.map((n,j)=>{const o=st.v[st.g][j]||{};return'<tr data-j="'+j+'"><td title="'+esc(n)+'">'+esc(n)+'</td>'+F.map(f=>'<td>'+inp(f[0],o[f[0]])+'</td>').join('')+'<td class="d">'+pd(o).replace(' · ','')+'</td><td class="s">'+(money(o)?fmt(money(o)):'')+'</td></tr>'}).join('')+'</tbody></table>';
+ b.querySelectorAll('tbody tr').forEach(tr=>{const j=+tr.dataset.j;bind(tr,st,()=>st.v[st.g][j]=st.v[st.g][j]||{},()=>{tr.querySelector('.d').innerHTML=pd(st.v[st.g][j]).replace(' · ','');tr.querySelector('.s').textContent=money(st.v[st.g][j])?fmt(money(st.v[st.g][j])):''})})}
+function C(b,st){const rows=R(st),j=st.c,o=st.v[st.g][j]=st.v[st.g][j]||{};
+ b.innerHTML='<div class="st"><div class="dots">'+rows.map((n,i)=>'<i data-i="'+i+'" class="'+(num((st.v[st.g][i]||{}).k)?'f ':'')+(i==j?'c':'')+'"></i>').join('')+'</div><div class="no">'+(j+1)+' / '+rows.length+'</div><div class="who">'+esc(rows[j])+'</div><div class="main"><label>կաթ, լ'+inp('k',o.k)+'</label><label>յուղ %'+inp('y',o.y)+'</label><label>գին'+inp('p',o.p)+'</label><label>գումար<div class="money">'+(money(o)?fmt(money(o))+' ֏':'—')+'</div></label></div><details'+(o.s||o.j||o.t?' open':'')+'><summary>սամո, ջուր, թթու</summary><div class="g4">'+F.slice(3).map(f=>'<label>'+f[1]+inp(f[0],o[f[0]])+'</label>').join('')+'</div></details><div class="nav"><button class="pv">← Նախորդը</button><button class="go">Հաջորդը →</button></div></div>';
+ bind(b,st,()=>o,()=>{b.querySelector('.money').textContent=money(o)?fmt(money(o))+' ֏':'—';b.querySelector('.dots i.c').classList.toggle('f',!!num(o.k))});
+ b.querySelectorAll('.dots i').forEach(d=>d.onclick=()=>{st.c=+d.dataset.i;C(b,st)});
+ b.querySelector('.pv').onclick=()=>{if(st.c>0){st.c--;C(b,st)}};b.querySelector('.go').onclick=()=>{if(st.c<rows.length-1){st.c++;C(b,st);b.querySelector('input').focus()}}}
+function D(b,st){const rows=R(st);
+ const li=()=>rows.map((n,j)=>{const o=st.v[st.g][j]||{};return'<div class="ln" data-j="'+j+'"><span>'+esc(n)+(num(o.k)?'<small>յուղ '+esc(o.y||'—')+'% · '+fmt(money(o))+' ֏</small>':'')+'</span><b class="'+(num(o.k)?'good':'e')+'">'+(num(o.k)?esc(o.k)+' լ':'+')+'</b></div>'}).join('');
+ b.innerHTML='<div class="lst">'+li()+'</div><div class="sh"></div>';
+ const sh=b.querySelector('.sh');
+ const wire=()=>b.querySelectorAll('.ln').forEach(l=>l.onclick=()=>{const j=+l.dataset.j,o=st.v[st.g][j]=st.v[st.g][j]||{};
+  sh.innerHTML='<h4><span>'+esc(rows[j])+'</span><b class="good m">'+(money(o)?fmt(money(o))+' ֏':'')+'</b></h4><div class="g4" style="grid-template-columns:1fr 1fr 1fr">'+F.slice(0,3).map(f=>'<label>'+f[1]+inp(f[0],o[f[0]],'big')+'</label>').join('')+'</div><div class="g4" style="margin-top:6px">'+F.slice(3).map(f=>'<label>'+f[1]+inp(f[0],o[f[0]])+'</label>').join('')+'</div><button class="bt" style="width:calc(100% - 20px)">✓ Պատրաստ է</button>';
+  sh.classList.add('on');bind(sh,st,()=>o,()=>{sh.querySelector('.m').textContent=money(o)?fmt(money(o))+' ֏':''});sh.querySelector('input').focus();
+  sh.querySelector('.bt').onclick=()=>{sh.classList.remove('on');b.querySelector('.lst').innerHTML=li();wire()}});
+ wire()}
+document.getElementById('grid').innerHTML=V.map((v,i)=>'<div class="col"><h2>'+v[0]+'</h2><p>'+v[1]+'</p><div class="phone" id="ph'+i+'"></div><div class="pc">'+v[2].map(x=>'<div class="p">'+x+'</div>').join('')+v[3].map(x=>'<div class="c">'+x+'</div>').join('')+'</div></div>').join('');
+const XL=KHAQ.ls.get('khaq_milk_lists',{0:[],1:[]}),DY=KHAQ.ls.get('khaq_milkT_day_'+KHAQ.date,{v:{0:{},1:{}},w:{0:'',1:''}});
+[0,1].forEach(i=>{XL[i]=(XL[i]||[]).filter(n=>!G[i][1].includes(n))});
+const ST0={v:DY.v||{0:{},1:{}},w:DY.w||{0:'',1:''},pr:DY.pr||{0:{},1:{}},x:XL,g:0,c:0};
+KHAQ.onSave(()=>{KHAQ.ls.set('khaq_milkT_day_'+KHAQ.date,{v:ST0.v,w:ST0.w,pr:ST0.pr});KHAQ.ls.set('khaq_milk_lists',ST0.x)});
+function milkSum(el,st,bodyFn){
+ const DT=KHAQ.dt;let h='<div class="sum" style="padding:4px 12px"><b>Ամփոփում '+DT+'</b>';let K=0,W=0,M=0;
+ [0,1].forEach(g=>{const rows=G[g][1].concat(st.x[g]);const vs=st.v[g]||{};let k=0,iw=0,m=0;h+='<h4>'+esc(G[g][0])+'</h4>';
+  const pg=(st.pr||{})[g]||{};const ks=[...new Set(Object.keys(vs).filter(j=>F.some(f=>String(vs[j][f[0]]??'').trim()!=='')).concat(Object.keys(pg).filter(j=>prCnt(pg[j]))))].sort((a,b)=>a-b);
+  if(!ks.length)h+='<div><span>— չի գրված</span></div>';
+  ks.forEach(j=>{const o=vs[j]||{};k+=num(o.k);iw+=num(o.w);m+=money(o);h+='<div><span>'+esc(rows[j])+(o.y?' · '+esc(o.y)+'%':'')+(o.p?' · '+esc(o.p)+' ֏':'')+(o.w?' · '+esc(o.w)+' կգ':'')+(o.t?' · թթու '+esc(o.t):'')+'</span><b>'+esc(o.k||'—')+' լ'+(money(o)?' · '+fmt(money(o))+' ֏':'')+'</b></div>';if(prCnt(pg[j]))h+='<div class="psum"><span>🛒 '+Object.keys(pg[j]).filter(i=>num(PQ(pg[j][i]).q)).map(i=>{const x=PQ(pg[j][i]);return esc(PRD[i])+' — '+esc(x.q)+(num(x.p)?' × '+esc(x.p)+' = '+fmt(num(x.q)*num(x.p))+' ֏':' (գին չկա)')}).join(', ')+'</span><b>'+(prSum(pg[j])?fmt(prSum(pg[j]))+' ֏':'')+'</b></div>'});
+  const w=num(st.w[g])||iw;K+=k;W+=w;M+=m;if(ks.length)h+='<div><span><b>Ընդ.</b></span><b>'+k.toFixed(1)+' լ · '+w.toFixed(1)+' կգ · '+fmt(m)+' ֏</b></div>'});
+ h+='<h4>Ընդամենը</h4><div><span>կաթ</span><b>'+K.toFixed(1)+' լ</b></div><div><span>կշեռք</span><b>'+W.toFixed(1)+' կգ</b></div><div><span>գումար</span><b>'+fmt(M)+' ֏</b></div></div>';
+ ['.seg','.ad','.tot','.top'].forEach(c=>{const n=el.querySelector(c);if(n)n.hidden=true});
+ el.querySelector('.body').innerHTML=h;const bt=el.querySelector('.bt');bt.outerHTML='<div class="foot" style="padding:10px 12px;border-top:1px solid var(--line);display:grid;gap:8px"><button class="big ok">✅ Ամեն ինչ ճիշտ է</button><button class="big no">✏️ Ուղղել</button></div>';
+ el.querySelector('.foot .no').onclick=()=>shell(el,st,bodyFn);
+ el.querySelector('.foot .ok').onclick=()=>{KHAQ.save();const v={0:{},1:{}};[0,1].forEach(g=>Object.keys(st.v[g]||{}).forEach(j=>{const o={};F.forEach(f=>{const x=String(st.v[g][j][f[0]]??'').trim();if(x!=='')o[f[0]]=x});if(Object.keys(o).length)v[g][j]=o}));
+  const pr={};[0,1].forEach(g=>Object.keys((st.pr||{})[g]||{}).forEach(j=>{const o={};Object.keys(st.pr[g][j]).forEach(i=>{const x=PQ(st.pr[g][j][i]);if(num(x.q))o[i]=String(x.q).trim()+'|'+String(x.p??'').trim()});if(Object.keys(o).length)(pr[g]=pr[g]||{})[j]=o}));
+  if(!KHAQ.send({s:'milk',pr,v,w:{0:String(st.w[0]||'').trim(),1:String(st.w[1]||'').trim()},x:st.x}))return;
+  el.querySelector('.body').innerHTML='<p style="padding:20px;font-size:18px">✅ '+DT+' — պահված է։ Շնորհակալություն։</p>';el.querySelector('.foot').innerHTML=''};
+}
+V.forEach((v,i)=>shell(document.getElementById('ph'+i),ST0,v[4]));
+}
+</script>
+<style>.big{border:0;border-radius:10px;padding:13px;font:600 16px system-ui;cursor:pointer}.ok{background:var(--ok);color:#fff}.no{background:var(--bg);border:1px solid var(--line);color:var(--ink)}</style>
+</html>
