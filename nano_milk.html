@@ -78,6 +78,17 @@ body>h1,body>.lead,.col>h2,.col>p,.pc,.vg>div>h2,.vg>div>p{display:none!importan
 .grid,.vg,.wrap{display:block!important;max-width:none!important;gap:0!important}
 .phone{border:0!important;border-radius:0!important;max-width:none!important;height:100vh!important;height:100dvh!important}
 .sum h4{margin:12px 0 4px}.sum div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:5px 0;font-size:15px}.sum b{white-space:nowrap}
+
+.prb{display:block;width:100%;margin-top:7px;border:1px dashed var(--blue);background:none;color:var(--blue);border-radius:8px;padding:8px;font:600 14px system-ui;cursor:pointer}
+.prb.on{border-style:solid;background:var(--soft)}
+.psh{position:absolute;inset:0;background:var(--card);z-index:9;display:flex;flex-direction:column}
+.phd{padding:10px 12px;border-bottom:1px solid var(--line);display:grid;gap:4px}.phd b{font-size:17px}.phd small{color:var(--mut)}
+.pf{font:16px system-ui;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.pls{flex:1;overflow:auto}.pli{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.pli input{width:62px;flex:none;padding:6px 4px}.pli span{flex:1}.pli .ps{width:64px;text-align:right;font-size:13px;color:var(--ok)}
+.plh{display:flex;gap:8px;padding:4px 12px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--line)}.plh span:first-child{flex:1}.plh span:not(:first-child){width:62px;text-align:center}.plh span:last-child{width:64px;text-align:right}.pli.on{background:var(--soft);font-weight:600}
+.pft{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 0 0 12px;border-top:1px solid var(--line)}.pft .bt{margin:8px 10px}
+.sum .psum{color:var(--blue);font-size:14px;border-bottom:1px solid var(--line)}
 </style>
 
 <h1>Կաթի ընդունում — утверждённое табло</h1>
@@ -86,6 +97,15 @@ body>h1,body>.lead,.col>h2,.col>p,.pc,.vg>div>h2,.vg>div>p{display:none!importan
 <script>
 {
 const G=[["Քաղցրաշեն",["Ավդոյան Գոգո","Թոռն Համլետի Խալիթյան","Ալի Քարամի Կասոյան","Ֆայզո Խալիցյան","Հասան Քարամի Կասոյան","Արամ Մանուկի Մկրտչյան","Յուրա Մաքիթի Ավդոյան","Սուրիկ Մաքիթի Ավդոյան","Արմեն Գյորգյան","Արամ Գեղամի Խալաթյան"]],["Առաքելի ցանկ",["Ժուլիետա Գրիգորյան","Մստո Արայի Մստոյան","Նորայր Բարսեղի Գեսյան","Արմեն Կամոյի Չոբանյան","Արմեն Մահմեդի Թամոյան","Սիաբանդ Մնդոյի Բաքոյան","Արկադի Գրիշայի Քրոյան","Գյորգ Վահանի Ստեփանյան","Զորիկ Շիրինի Սյոյան","Թերեզ Գոգոյի Ֆարզյան","Ձիար Շամիրի Մստոյան","Հայկ Գագիկի Ներսիսյան","Միհեր Մաքիթի Քոչոյան","Զրբա Թամոյան","Վահո Կանաչուտ","Օմար Ավդոյան","Մարիամ Ամոյի Մուրադյան","Սյո Սուրիկի Սյոյան","Գոգո Թամոյան","Ալիկ Սյոյան"]]];
+const PRD=["Թթվասեր մթ 200գ", "Թթվասեր մթ 400գ", "Թթվասեր մթ 700 գր", "Թթվասեր մթ խաշ", "Թթվասեր մթ 4.5կգ", "Բանկա 500գ. Սուսան", "Թթվասեր մթ սպ 1000գ", "Թթվասեր 400գ", "Թթվասեր 900գ", "Թթվասեր 3 կգ", "Մծ 500 գր", "Մծ կգ դ", "Մծ 1800գ", "Մծ 1 կգ սպ․", "ՄԱծուն դույլ", "Քմ 450գ.", "Քմ 1 կգ", "Քմ դույլ", "Կաթն 200գ", "Կաթն 1 կգ", "Կաթն դույլ", "Էժան կաթնաշոռ", "Թան 0,5լ", "Ակռ.", "Կաթ 2լ", "Կաթ 1լ", "Կաթի պակետ", "Հորած պ դույլ", "Հորած վակում", "Յոգուրտ 1կգ ելակ", "Յոգուրտ 1կգ դեղձ", "Յոգուրտ 350գր. Ելակ", "Յոգուրտ 350գր. Դեղձ", "Յոգուրտ 350գր. Հապալաս", "Յոգուրտ 95գ ելակ", "Յոգուրտ 95գ դեղձ", "Թան 2լ հատ", "Ռեժան", "Թան 230մլ", "Ակռ. 230մլ", "Մածնաբրդոշ"];
+const PRN='🛒 Վերցրած ապրանք';
+const PQ=x=>typeof x=='object'&&x?x:{q:x};
+const prCnt=o=>Object.keys(o||{}).filter(i=>num(PQ(o[i]).q)).length;
+const prSum=o=>Object.values(o||{}).reduce((a,x)=>a+num(PQ(x).q)*num(PQ(x).p),0);
+const CENY={"Թթվասեր մթ 200գ": [250, "հատ"], "Թթվասեր մթ 400գ": [400, "հատ"], "Թթվասեր մթ 700 գր": [520, "հատ"], "Թթվասեր մթ խաշ": [840, "կգ"], "Թթվասեր մթ 4.5կգ": [840, "կգ"], "Թթվասեր մթ սպ 1000գ": [840, "հատ"], "Թթվասեր 400գ": [570, "հատ"], "Թթվասեր 900գ": [1000, "հատ"], "Թթվասեր 3 կգ": [1350, "կգ"], "Մծ 500 գր": [250, "հատ"], "Մծ կգ դ": [530, "հատ"], "Մծ 1800գ": [1080, "հատ"], "Մծ 1 կգ սպ․": [470, "հատ"], "ՄԱծուն դույլ": [530, "կգ"], "Քմ 450գ.": [580, "հատ"], "Քմ 1 կգ": [1250, "հատ"], "Քմ դույլ": [1250, "կգ"], "Կաթն 200գ": [440, "հատ"], "Կաթն 1 կգ": [1650, "հատ"], "Կաթն դույլ": [1650, "կգ"], "Էժան կաթնաշոռ": [1200, "հատ"], "Թան 0,5լ": [170, "հատ"], "Ակռ.": [220, "հատ"], "Կաթ 2լ": [840, "հատ"], "Կաթ 1լ": [420, "հատ"], "Կաթի պակետ": [420, "հատ"], "Հորած պ դույլ": [1550, "կգ"], "Հորած վակում": [450, "հատ"], "Յոգուրտ 1կգ ելակ": [860, "հատ"], "Յոգուրտ 1կգ դեղձ": [860, "հատ"], "Յոգուրտ 350գր. Ելակ": [380, "հատ"], "Յոգուրտ 350գր. Դեղձ": [380, "հատ"], "Յոգուրտ 350գր. Հապալաս": [380, "հատ"], "Յոգուրտ 95գ ելակ": [90, "հատ"], "Յոգուրտ 95գ դեղձ": [90, "հատ"], "Թան 2լ հատ": [300, "հատ"], "Ռեժան": [2700, "կգ"], "Թան 230մլ": [110, "հատ"], "Ակռ. 230մլ": [130, "հատ"], "Մածնաբրդոշ": [220, "հատ"]};/* стандартные цены продаж SM (самая частая цена, ноябрь–декабрь 2026); [цена, ед.] */
+const ED=p=>(CENY[p]||[])[1]||'հատ';/* цены по умолчанию (дадим владельцу заполнить); последняя цена Նանո запоминается на телефоне */
+const CN=KHAQ.ls.get('khaq_pr_ceny',{});
+const prLbl=o=>prCnt(o)?' · '+prCnt(o)+' ապր.'+(prSum(o)?' · '+fmt(prSum(o))+' ֏':''):'';
 const F=[["k","կաթ, լ"],["w","կշեռք, կգ"],["y","յուղ %"],["p","գին"],["s","սամո"],["j","ջուր"],["t","թթու"],["tp","թթու գին"]];
 const V=[["Нано — приём молока (утверждено 06.12.2026)","Карточки: у каждого сдатчика 8 активных полей, вес и +/−, сумма. Новый сдатчик — в конец списка.",[],[],A]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -109,8 +129,18 @@ function shell(el,st,bodyFn){
  const draw=()=>{bodyFn(el.querySelector('.body'),st);st.upd()};seg();draw();
 }
 function bind(root,st,o,after){root.querySelectorAll('input[data-f]').forEach(n=>n.oninput=()=>{o()[n.dataset.f]=n.value;after&&after(n);st.upd()})}
-function A(b,st){b.innerHTML=R(st).map((n,j)=>{const o=st.v[st.g][j]||{};return'<div class="cd'+(num(o.k)?' has':'')+'" data-j="'+j+'"><h4><span>'+esc(n)+'</span><b>'+pd(o)+(money(o)?fmt(money(o))+' ֏':'')+'</b></h4><div class="g4">'+F.map(f=>'<label>'+f[1]+inp(f[0],o[f[0]])+'</label>').join('')+'</div></div>'}).join('');
+function A(b,st){b.innerHTML=R(st).map((n,j)=>{const o=st.v[st.g][j]||{};return'<div class="cd'+(num(o.k)?' has':'')+'" data-j="'+j+'"><h4><span>'+esc(n)+'</span><b>'+pd(o)+(money(o)?fmt(money(o))+' ֏':'')+'</b></h4><div class="g4">'+F.map(f=>'<label>'+f[1]+inp(f[0],o[f[0]])+'</label>').join('')+'</div><button type="button" class="prb'+(prCnt(PRG(st)[j])?' on':'')+'" data-j="'+j+'">'+PRN+prLbl(PRG(st)[j])+'</button></div>'}).join('');
+ b.querySelectorAll('.prb').forEach(x=>x.onclick=()=>prSheet(b,st,+x.dataset.j));
  b.querySelectorAll('.cd').forEach(cd=>{const j=+cd.dataset.j;bind(cd,st,()=>st.v[st.g][j]=st.v[st.g][j]||{},()=>{const o=st.v[st.g][j];cd.querySelector('b').innerHTML=pd(o)+(money(o)?fmt(money(o))+' ֏':'');cd.classList.toggle('has',!!num(o.k))})})}
+function PRG(st){st.pr=st.pr||{0:{},1:{}};st.pr[st.g]=st.pr[st.g]||{};return st.pr[st.g]}
+function prSheet(b,st,j){const ph=b.closest('.phone');let sh=ph.querySelector('.psh');if(!sh){sh=document.createElement('div');sh.className='psh';ph.appendChild(sh)}
+ const pg=PRG(st),o=pg[j]=pg[j]||{};
+ sh.innerHTML='<div class="phd"><b>'+esc(R(st)[j])+'</b><small>'+PRN+' · '+KHAQ.dt+'</small><input class="pf" placeholder="🔍 Որոնել"></div><div class="plh"><span>Ապրանք</span><span>Գին ֏</span><span>Քանակ</span><span>Գումար</span></div><div class="pls">'+PRD.map((p,i)=>{const x=PQ(o[i]);const pr=x.p??(CENY[p]?CENY[p][0]:(CN[p]??''));return'<div class="pli'+(num(x.q)?' on':'')+'" data-n="'+esc(p.toLowerCase())+'" data-i="'+i+'"><span>'+esc(p)+(ED(p)!='հատ'?' <small>(1 '+ED(p)+')</small>':'')+'</span><input class="n pcn" inputmode="decimal" value="'+esc(pr)+'" placeholder="֏"><input class="n pq" inputmode="decimal" value="'+esc(x.q??'')+'" placeholder="'+ED(p)+'"><b class="ps">'+(num(x.q)*num(pr)?fmt(num(x.q)*num(pr)):'')+'</b></div>'}).join('')+'</div><div class="pft"><span class="ptot"></span><button type="button" class="bt pok">✓ Պատրաստ է</button></div>';
+ sh.hidden=false;
+ const tt=()=>{sh.querySelector('.ptot').textContent='Ընդ. '+prCnt(o)+' ապր. · '+fmt(prSum(o))+' ֏'};tt();
+ sh.querySelectorAll('.pli').forEach(r=>{const i=r.dataset.i,c=r.querySelector('.pcn'),q=r.querySelector('.pq');r.querySelectorAll('input').forEach(n=>n.oninput=()=>{const qv=q.value.trim(),cv=c.value.trim();if(qv)o[i]={q:qv,p:cv};else delete o[i];if(n===c&&cv){CN[PRD[i]]=cv;KHAQ.ls.set('khaq_pr_ceny',CN)}r.querySelector('.ps').textContent=num(qv)*num(cv)?fmt(num(qv)*num(cv)):'';r.classList.toggle('on',!!num(qv));tt()})});
+ sh.querySelector('.pf').oninput=e=>{const q=e.target.value.trim().toLowerCase();sh.querySelectorAll('.pli').forEach(l=>l.hidden=q&&!l.dataset.n.includes(q))};
+ sh.querySelector('.pok').onclick=()=>{if(!prCnt(o))delete pg[j];sh.hidden=true;KHAQ.save();const sc=b.scrollTop;A(b,st);b.scrollTop=sc}}
 function B(b,st){const rows=R(st);b.innerHTML='<table><thead><tr><th>Անուն</th>'+F.map(f=>'<th>'+f[1]+'</th>').join('')+'<th>+/−</th><th>֏</th></tr></thead><tbody>'+rows.map((n,j)=>{const o=st.v[st.g][j]||{};return'<tr data-j="'+j+'"><td title="'+esc(n)+'">'+esc(n)+'</td>'+F.map(f=>'<td>'+inp(f[0],o[f[0]])+'</td>').join('')+'<td class="d">'+pd(o).replace(' · ','')+'</td><td class="s">'+(money(o)?fmt(money(o)):'')+'</td></tr>'}).join('')+'</tbody></table>';
  b.querySelectorAll('tbody tr').forEach(tr=>{const j=+tr.dataset.j;bind(tr,st,()=>st.v[st.g][j]=st.v[st.g][j]||{},()=>{tr.querySelector('.d').innerHTML=pd(st.v[st.g][j]).replace(' · ','');tr.querySelector('.s').textContent=money(st.v[st.g][j])?fmt(money(st.v[st.g][j])):''})})}
 function C(b,st){const rows=R(st),j=st.c,o=st.v[st.g][j]=st.v[st.g][j]||{};
@@ -130,21 +160,22 @@ function D(b,st){const rows=R(st);
 document.getElementById('grid').innerHTML=V.map((v,i)=>'<div class="col"><h2>'+v[0]+'</h2><p>'+v[1]+'</p><div class="phone" id="ph'+i+'"></div><div class="pc">'+v[2].map(x=>'<div class="p">'+x+'</div>').join('')+v[3].map(x=>'<div class="c">'+x+'</div>').join('')+'</div></div>').join('');
 const XL=KHAQ.ls.get('khaq_milk_lists',{0:[],1:[]}),DY=KHAQ.ls.get('khaq_milk_day_'+KHAQ.date,{v:{0:{},1:{}},w:{0:'',1:''}});
 [0,1].forEach(i=>{XL[i]=(XL[i]||[]).filter(n=>!G[i][1].includes(n))});
-const ST0={v:DY.v||{0:{},1:{}},w:DY.w||{0:'',1:''},x:XL,g:0,c:0};
-KHAQ.onSave(()=>{KHAQ.ls.set('khaq_milk_day_'+KHAQ.date,{v:ST0.v,w:ST0.w});KHAQ.ls.set('khaq_milk_lists',ST0.x)});
+const ST0={v:DY.v||{0:{},1:{}},w:DY.w||{0:'',1:''},pr:DY.pr||{0:{},1:{}},x:XL,g:0,c:0};
+KHAQ.onSave(()=>{KHAQ.ls.set('khaq_milk_day_'+KHAQ.date,{v:ST0.v,w:ST0.w,pr:ST0.pr});KHAQ.ls.set('khaq_milk_lists',ST0.x)});
 function milkSum(el,st,bodyFn){
  const DT=KHAQ.dt;let h='<div class="sum" style="padding:4px 12px"><b>Ամփոփում '+DT+'</b>';let K=0,W=0,M=0;
  [0,1].forEach(g=>{const rows=G[g][1].concat(st.x[g]);const vs=st.v[g]||{};let k=0,iw=0,m=0;h+='<h4>'+esc(G[g][0])+'</h4>';
-  const ks=Object.keys(vs).filter(j=>F.some(f=>String(vs[j][f[0]]??'').trim()!==''));
+  const pg=(st.pr||{})[g]||{};const ks=[...new Set(Object.keys(vs).filter(j=>F.some(f=>String(vs[j][f[0]]??'').trim()!=='')).concat(Object.keys(pg).filter(j=>prCnt(pg[j]))))].sort((a,b)=>a-b);
   if(!ks.length)h+='<div><span>— չի գրված</span></div>';
-  ks.forEach(j=>{const o=vs[j];k+=num(o.k);iw+=num(o.w);m+=money(o);h+='<div><span>'+esc(rows[j])+(o.y?' · '+esc(o.y)+'%':'')+(o.p?' · '+esc(o.p)+' ֏':'')+(o.w?' · '+esc(o.w)+' կգ':'')+(o.t?' · թթու '+esc(o.t):'')+'</span><b>'+esc(o.k||'—')+' լ'+(money(o)?' · '+fmt(money(o))+' ֏':'')+'</b></div>'});
+  ks.forEach(j=>{const o=vs[j]||{};k+=num(o.k);iw+=num(o.w);m+=money(o);h+='<div><span>'+esc(rows[j])+(o.y?' · '+esc(o.y)+'%':'')+(o.p?' · '+esc(o.p)+' ֏':'')+(o.w?' · '+esc(o.w)+' կգ':'')+(o.t?' · թթու '+esc(o.t):'')+'</span><b>'+esc(o.k||'—')+' լ'+(money(o)?' · '+fmt(money(o))+' ֏':'')+'</b></div>';if(prCnt(pg[j]))h+='<div class="psum"><span>🛒 '+Object.keys(pg[j]).filter(i=>num(PQ(pg[j][i]).q)).map(i=>{const x=PQ(pg[j][i]);return esc(PRD[i])+' — '+esc(x.q)+(ED(PRD[i])!='հատ'?' '+ED(PRD[i]):'')+(num(x.p)?' × '+esc(x.p)+' = '+fmt(num(x.q)*num(x.p))+' ֏':' (գին չկա)')}).join(', ')+'</span><b>'+(prSum(pg[j])?fmt(prSum(pg[j]))+' ֏':'')+'</b></div>'});
   const w=num(st.w[g])||iw;K+=k;W+=w;M+=m;if(ks.length)h+='<div><span><b>Ընդ.</b></span><b>'+k.toFixed(1)+' լ · '+w.toFixed(1)+' կգ · '+fmt(m)+' ֏</b></div>'});
  h+='<h4>Ընդամենը</h4><div><span>կաթ</span><b>'+K.toFixed(1)+' լ</b></div><div><span>կշեռք</span><b>'+W.toFixed(1)+' կգ</b></div><div><span>գումար</span><b>'+fmt(M)+' ֏</b></div></div>';
  ['.seg','.ad','.tot','.top'].forEach(c=>{const n=el.querySelector(c);if(n)n.hidden=true});
  el.querySelector('.body').innerHTML=h;const bt=el.querySelector('.bt');bt.outerHTML='<div class="foot" style="padding:10px 12px;border-top:1px solid var(--line);display:grid;gap:8px"><button class="big ok">✅ Ամեն ինչ ճիշտ է</button><button class="big no">✏️ Ուղղել</button></div>';
  el.querySelector('.foot .no').onclick=()=>shell(el,st,bodyFn);
  el.querySelector('.foot .ok').onclick=()=>{KHAQ.save();const v={0:{},1:{}};[0,1].forEach(g=>Object.keys(st.v[g]||{}).forEach(j=>{const o={};F.forEach(f=>{const x=String(st.v[g][j][f[0]]??'').trim();if(x!=='')o[f[0]]=x});if(Object.keys(o).length)v[g][j]=o}));
-  if(!KHAQ.send({s:'milk',v,w:{0:String(st.w[0]||'').trim(),1:String(st.w[1]||'').trim()},x:st.x}))return;
+  const pr={};[0,1].forEach(g=>Object.keys((st.pr||{})[g]||{}).forEach(j=>{const o={};Object.keys(st.pr[g][j]).forEach(i=>{const x=PQ(st.pr[g][j][i]);if(num(x.q))o[i]=String(x.q).trim()+'|'+String(x.p??'').trim()});if(Object.keys(o).length)(pr[g]=pr[g]||{})[j]=o}));
+  if(!KHAQ.send({s:'milk',pr,v,w:{0:String(st.w[0]||'').trim(),1:String(st.w[1]||'').trim()},x:st.x}))return;
   el.querySelector('.body').innerHTML='<p style="padding:20px;font-size:18px">✅ '+DT+' — պահված է։ Շնորհակալություն։</p>';el.querySelector('.foot').innerHTML=''};
 }
 V.forEach((v,i)=>shell(document.getElementById('ph'+i),ST0,v[4]));
