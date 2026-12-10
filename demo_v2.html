@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Դեմո՝ նոր համակարգ</title>
+<style>
+/* ДЕМО v2 (10.12): интерфейсы вэнселлер / Аршак / Арман. Только для владельца. Данные примерные, ничего не сохраняется и никуда не отправляется. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f8,#0e1114);--ink:light-dark(#111,#eef1f4);--mut:light-dark(#5b6670,#9aa6b1);--blue:#2aabee;--ok:#1aa34a;--bad:#d9534f;--yel:#e0a030;--line:light-dark(#d9dee3,#2b333b);--card:light-dark(#fff,#171c21);--soft:light-dark(#e8f4fc,#13263a)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;padding:12px 12px 40px}
+.demo{background:var(--yel);color:#000;font-size:12px;border-radius:8px;padding:5px 9px;margin-bottom:8px;text-align:center}
+.roles{display:flex;gap:6px;margin-bottom:10px}.roles button{flex:1}
+h1{font-size:20px;margin:4px 0 2px}.mut{color:var(--mut);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:9px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bar{height:8px;background:var(--line);border-radius:5px;margin:7px 0 4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.p{color:var(--ok);font-weight:700}.m{color:var(--bad);font-weight:700}
+.tot{background:var(--soft);border-radius:12px;padding:11px 12px;font-weight:700;display:flex;justify-content:space-between;margin:10px 0}
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.w{grid-column:span 2}
+button{font:inherit;font-size:15px;border:0;border-radius:11px;padding:11px 6px;background:var(--soft);color:var(--blue);font-weight:600;cursor:pointer}
+button.hot{background:var(--blue);color:#fff}button.off{opacity:.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--blue);color:var(--blue);background:transparent;border-radius:999px;padding:6px 11px;font-size:14px;font-weight:500}
+.chip.on{background:var(--blue);color:#fff}
+label{display:block;font-size:12px;color:var(--mut);margin:11px 0 5px;text-transform:uppercase;letter-spacing:.3px}
+input,textarea,select{font:inherit;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:9px;width:100%}
+textarea{min-height:64px}
+.tag{font-size:11px;border-radius:8px;padding:2px 7px;color:#fff;white-space:nowrap}.red{background:var(--bad)}.yel{background:var(--yel)}.grn{background:var(--ok)}.gry{background:#8894a0}
+.err{color:var(--bad);font-size:13px;margin-top:6px}.okm{background:#e6f6ec;color:#16612f;border-radius:10px;padding:10px;margin-top:10px}
+.ph{display:flex;gap:7px}.ph div{flex:1;height:70px;border-radius:9px;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center;color:var(--mut)}
+.ph div.ok{background:#7fb08c;color:#fff}
+.back{background:transparent;padding:4px 0;color:var(--blue)}
+.small{font-size:13px;color:var(--mut);margin-top:2px}
+</style></head><body>
+<div class="demo">ԴԵՄՈ · միայն տնօրենի համար · թվերը օրինակ են · ոչինչ չի ուղարկվում</div>
+<div class="roles"><button id="r_v" onclick="role('v')">🚚 Վաճառող</button><button id="r_a" onclick="role('a')">🧭 Արշակ</button><button id="r_m" onclick="role('m')">🎯 Արման</button></div>
+<div id="app"></div>
+<script>
+const TG=window.Telegram&&window.Telegram.WebApp;if(TG){try{TG.ready();TG.expand()}catch(e){}}
+const $=s=>document.getElementById(s);
+let R=(new URLSearchParams(location.search).get('r')||'v');
+const S={visits_v:72,visits_a:66,closed:[],problems:[
+ {id:12,shop:'Գալա 1',tag:'45+ · 318 000',from:'Սաքո',when:'11.12',txt:'Տնօրենը 3 անգամ խոստացել է, չի վճարում։',done:'2 զանգ, 2 հանդիպում',st:'a'},
+ {id:13,shop:'Մոնչ',tag:'վերադարձ',from:'Ռուբո',when:'12.12',txt:'Վերադարձը մեծ է, ասում են՝ ժամկետը կարճ է։',done:'Ստուգել եմ դարակը, ֆոտո',st:'a'},
+ {id:11,shop:'Ցանց Ա',tag:'45+ · 1,2 մլն',from:'Արշակ',when:'10.12',txt:'Ցանցը վճարում է ուշ, պայմանագրի ժամկետը 30 օր է։',done:'Հանդիպում հաշվապահի հետ, գրավոր նամակ',wait:'Տնօրենի մակարդակով հանդիպում',st:'m'}]};
+function role(r){R=r;['v','a','m'].forEach(x=>$('r_'+x).classList.toggle('hot',x==r));home()}
+function put(h){$('app').innerHTML=h;window.scrollTo(0,0)}
+const back='<button class="back" onclick="home()">← Գլխավոր</button>';
+function chips(name,list,on){return '<div class="chips">'+list.map((x,i)=>`<span class="chip${i===on?' on':''}" onclick="pick(this)">${x}</span>`).join('')+'</div>'}
+function pick(el){[...el.parentNode.children].forEach(c=>c.classList.remove('on'));el.classList.add('on')}
+function bar(n,t){return `<div class="bar"><i style="width:${Math.min(100,n/t*100)}%"></i></div>`}
+function home(){
+ if(R=='v')put(`<h1>🚚 Իմ շաբաթը</h1><div class="mut">Սաքո · շաբաթ 14–19.12 (երկ–շբթ)</div>
+ <div class="box"><div class="row"><b>🏪 Այցեր՝ շաբաթական</b><span>${S.visits_v} / 108</span></div>${bar(S.visits_v,108)}<div class="small">Նորմը՝ շաբաթը 108։ Օրը քիչ թե շատ՝ կարևոր չէ, հաշվվում է ամբողջ շաբաթը։</div></div>
+ <div class="box"><div class="row"><b>💵 Փող</b><span class="p">+3 840</span></div><div class="small">Հավաքած 384 000 · 45+ պարտքից 42 000</div></div>
+ <div class="box"><div class="row"><b>🏪 Խանութներ</b><span class="p">+1 500</span></div><div class="small">Նոր խանութ 1 · 15 օր չայցելած՝ 0</div></div>
+ <div class="box"><div class="row"><b>📷 Լուսանկար</b><span>8 / 12</span></div><div class="small">Դարակի ֆոտո՝ շաբաթը 12</div></div>
+ <div class="box"><div class="row"><b>🚗 Մեքենա</b><span class="mut">շաբաթ օրը՝ ֆոտո</span></div><div class="small">ՏՍ՝ 6 օրից · վերջին ֆոտո 12.12 ✓</div></div>
+ <div class="tot"><span>Շաբաթվա բոնուս</span><span class="p">+9 140 դր</span></div>
+ <div class="kb"><button onclick="foto('v')">📷 Դարակի ֆոտո</button><button onclick="zp()">💰 Աշխատավարձ</button>
+ <button class="hot w" onclick="deleg('v')">➡️ Փոխանցել խնդիր</button><button onclick="harc()">❓ Հարց</button><button onclick="remont()">🔧 Վերանորոգում</button></div>`);
+ if(R=='a'){const n=S.problems.filter(p=>p.st=='a').length;put(`<h1>🧭 Արշակ · իմ շաբաթը</h1><div class="mut">Մենեջեր · շաբաթ 14–19.12</div>
+ <div class="box"><div class="row"><b>🏪 Այցեր (ֆոտո+տեղ)</b><span>${S.visits_a} / 108</span></div>${bar(S.visits_a,108)}<div class="small">Շաբաթական նորմ՝ 108։ Երթուղին՝ ըստ պարտքերի և խնդիրների։</div></div>
+ <div class="box"><div class="row"><b>💵 45+ պարտքեր</b><span class="p">+5 200</span></div><div class="small">Հավաքած 520 000 · պլան 600 000</div></div>
+ <div class="box"><div class="row"><b>🤝 Խոստումներ</b><span>9 / 11</span></div><div class="small">Կատարված 9 · խախտված 2 <span class="m">−2 000</span></div></div>
+ <div class="box"><div class="row"><b>🏦 Փոխանցումով վճարումներ</b><span>23 / 25 ✓</span></div></div>
+ <div class="box"><div class="row"><b>📥 Խնդիրներ վաճառողներից</b><span class="tag ${n?'yel':'grn'}">${n} բաց</span></div></div>
+ <div class="tot"><span>Շաբաթվա միավոր</span><span class="p">+14 900 դր</span></div>
+ <div class="kb"><button class="hot" onclick="marshrut()">🗺 Երթուղի</button><button class="hot" onclick="foto('a')">📷 Այց</button>
+ <button class="w" onclick="inbox('a')">📥 Խնդիրներ (${n})</button><button onclick="deleg('a')">➡️ Արմանին</button><button onclick="harc()">❓ Հարց</button></div>`)}
+ if(R=='m'){const n=S.problems.filter(p=>p.st=='m').length;put(`<h1>🎯 Արման · վաճառքի տնօրեն</h1><div class="mut">Շաբաթ 14–19.12 · իր խանութներ չունի</div>
+ <div class="box"><div class="row"><b>📈 Թիմի վաճառք</b><span>94%</span></div>${bar(94,100)}<div class="small">21,4 / 22,8 մլն</div></div>
+ <div class="box"><div class="row"><b>📥 Փոխանցված խնդիրներ</b><span class="tag ${n?'yel':'grn'}">${n} բաց</span></div><div class="small">Ժամկետը՝ 48 ժամ · լուծված ժամանակին <span class="p">+2 000</span> · ուշացած <span class="m">−2 000</span></div></div>
+ <div class="box"><div class="row"><b>🏬 Ցանցեր</b><span>1,2 մլն</span></div><div class="small">45+ պարտք (օրինակ)</div></div>
+ <div class="box"><div class="row"><b>🚗 Մեքենաներ</b><span class="tag grn">9 / 9 ✓</span></div></div>
+ <div class="tot"><span>Շաբաթվա միավոր</span><span class="p">+11 200 դր</span></div>
+ <div class="kb"><button class="hot w" onclick="inbox('m')">📥 Խնդիրներ (${n})</button><button onclick="tim()">📊 Թիմ</button><button onclick="mexen()">🚗 Մեքենաներ</button><button class="w" onclick="harc()">❓ Հարց</button></div>`)}
+}
+function foto(r){put(back+`<h1>${r=='a'?'📷 Այց խանութ':'📷 Դարակի ֆոտո'}</h1>
+ <label>Խանութ</label><select><option>Մագնիս 1 · պարտք 45+</option><option>Գալա 1</option><option>Զանազան 30</option></select>
+ <label>Լուսանկար՝ միայն տեսախցիկ</label><input type="file" accept="image/*" capture="environment" onchange="S.f=1;$('geo').innerHTML='📍 Դիրքը ստուգված է (դեմո) · '+new Date().toLocaleTimeString('hy-AM',{hour:'2-digit',minute:'2-digit'})">
+ <div class="small" id="geo">Ֆոտո անելիս տեղը և ժամը գրվում են ինքնաբերաբար</div>
+ ${r=='a'?`<label>Արդյունք</label>${chips('r',['Վճարեց','Խոստացավ վճարել','Հրաժարվեց','Փակ է','Դարակ՝ լավ','Դարակ՝ վատ'],1)}<label>Խոստում՝ գումար, մինչև</label><div class="row"><input placeholder="100 000"><input type="date"></div>`:`<label>Դարակը</label>${chips('d',['Լավ','Քիչ ապրանք','Ժամկետը մոտ է','Մրցակից'],0)}`}
+ <button class="hot w" style="width:100%;margin-top:12px" onclick="fotoOk('${r}')">Ուղարկել ✅</button><div id="msg"></div>`)}
+function fotoOk(r){if(!S.f){$('msg').innerHTML='<div class="err">Առանց ֆոտոյի չի ընդունվում։</div>';return}S.f=0;if(r=='a')S.visits_a++;else S.visits_v++;
+ $('msg').innerHTML=`<div class="okm">✅ Ընդունվեց (դեմո)։ Շաբաթ՝ ${r=='a'?S.visits_a:S.visits_v} / 108</div>`}
+function deleg(r){const to=r=='v'?'Արշակ':'Արման';put(back+`<h1>➡️ Փոխանցել խնդիր</h1><div class="mut">${r=='v'?'Վաճառող → Արշակ (Արման՝ միայն եթե Արշակը չի լուծել)':'Արշակ → Արման'}</div>
+ <label>Ում</label>${chips('to',r=='v'?['Արշակ','Արման']:['Արման'],0)}
+ <label>Խանութ</label><select id="d_shop"><option>Գալա 1 · 45+ · 318 000</option><option>Մոնչ</option><option>Զանազան 30</option></select>
+ <label>Ինչ խնդիր</label>${chips('t',['💵 Չի վճարում','📦 Վերադարձ','🏪 Դարակ / տեղ','🚗 Մեքենա','Այլ'],0)}
+ <label>Նկարագրիր խնդիրը (պարտադիր)</label><textarea id="d1" oninput="dchk()" placeholder="Ինչ է կատարվել"></textarea>
+ <label>Ես ինչ եմ արել (պարտադիր)</label><textarea id="d2" oninput="dchk()" placeholder="Զանգ, այց, խոսակցություն…"></textarea>
+ ${r=='a'?'<label>Ինչ եմ սպասում Արմանից</label><textarea id="d3"></textarea>':''}
+ <label>Ֆոտո</label><input type="file" accept="image/*" capture="environment">
+ <button id="dbtn" class="off" style="width:100%;margin-top:12px" onclick="dsend('${r}')">Փոխանցել ✅</button><div id="msg"></div>`)}
+function dchk(){const ok=$('d1').value.trim().length>=15&&$('d2').value.trim().length>=10;$('dbtn').className=ok?'hot':'off';return ok}
+function dsend(r){if(!dchk()){$('msg').innerHTML='<div class="err">Առանց նկարագրության (15+ նիշ) և «ինչ եմ արել» (10+ նիշ) չի փոխանցվում։</div>';return}
+ const shop=$('d_shop').value.split(' · ')[0];S.problems.unshift({id:20+S.problems.length,shop,tag:'նոր',from:r=='v'?'Սաքո':'Արշակ',when:'այսօր',txt:$('d1').value,done:$('d2').value,wait:($('d3')||{}).value,st:r=='v'?'a':'m'});
+ $('msg').innerHTML=`<div class="okm">✅ Փոխանցվեց ${r=='v'?'Արշակին':'Արմանին'} (դեմո)։ Ժամկետը՝ 48 ժամ։ Տես «${r=='v'?'🧭 Արշակ':'🎯 Արման'}» → 📥 Խնդիրներ։</div>`}
+function inbox(r){const L=S.problems.filter(p=>p.st==r);put(back+`<h1>📥 Խնդիրներ</h1><div class="mut">${r=='a'?'Վաճառողներից':'Արշակից / վաճառողներից'}</div>`+
+ (L.length?L.map(p=>`<div class="box" onclick="karta(${p.id})"><div class="row"><b>${p.shop}</b><span class="tag red">${p.tag}</span></div><div class="small">${p.from} · ${p.when} · «${p.txt.slice(0,40)}…»</div></div>`).join(''):'<div class="okm">Բաց խնդիր չկա ✓</div>')+
+ (S.closed.length?'<label>Լուծված</label>'+S.closed.map(p=>`<div class="box"><b>${p.shop}</b> <span class="tag grn">լուծված</span><div class="small">${p.res}</div></div>`).join(''):''))}
+function karta(id){const p=S.problems.find(x=>x.id==id);const a=R=='a';put(`<button class="back" onclick="inbox('${R}')">← Խնդիրներ</button><h1>Խնդիր #${p.id} · ${p.shop}</h1>
+ <div class="box"><label>Ճանապարհը</label><div class="small">${p.from} ${p.when} → ${a?'Արշակ':(p.from=='Արշակ'?'Արման':'Արշակ → Արման')}</div>
+ <label>Խնդիրը</label><div>${p.txt}</div><label>Ինչ է արվել</label><div>${p.done}</div>${p.wait?`<label>Ինչ են սպասում</label><div>${p.wait}</div>`:''}</div>
+ <label>Որոշում / ինչ ես անում (պարտադիր)</label><textarea id="res" placeholder="Օր.՝ վաղը այց, մատակարարում միայն կանխիկով…"></textarea>
+ <div class="kb"><button class="hot" onclick="res(${id},'ok')">✅ Լուծված</button><button onclick="res(${id},'back')">↩️ Քիչ տվյալ</button>
+ ${a?`<button class="w" onclick="res(${id},'up')">➡️ Արմանին (որոշման դաշտը՝ նկարագրություն)</button>`:''}</div><div id="msg"></div>`)}
+function res(id,k){const t=$('res').value.trim();if(t.length<10){$('msg').innerHTML='<div class="err">Գրիր որոշումը / պատճառը (10+ նիշ)։</div>';return}
+ const p=S.problems.find(x=>x.id==id);
+ if(k=='ok'){p.st='x';S.closed.unshift({shop:p.shop,res:t});$('msg').innerHTML=`<div class="okm">✅ Լուծված (դեմո)։ Վաճառողը կտեսնի որոշումը բոտում${R=='m'?' · +2 000 Արմանին':''}.</div>`}
+ if(k=='back'){p.st='x';$('msg').innerHTML='<div class="okm">↩️ Վերադարձվեց ուղարկողին՝ «քիչ տվյալ» (դեմո)։ Միավոր չի տրվում։</div>'}
+ if(k=='up'){p.st='m';p.wait=t;$('msg').innerHTML='<div class="okm">➡️ Փոխանցվեց Արմանին (դեմո)։ Տես «🎯 Արման»։</div>'}}
+function harc(){put(back+`<h1>❓ Հարց / Խնդիր</h1><div class="mut">Ունի բոլորը։ Գնում է ղեկավարությանը, երեկոյան՝ վերլուծություն։</div>
+ <label>Թեմա</label>${chips('h',['💵 Փող / պարտք','🏪 Խանութ','📦 Ապրանք','🚗 Մեքենա','👥 Մարդիկ','Այլ'],1)}
+ <label>Գրիր հարցը</label><textarea id="h1"></textarea><label>Ֆոտո (ըստ ցանկության)</label><input type="file" accept="image/*" capture="environment">
+ <button class="hot" style="width:100%;margin-top:12px" onclick="$('msg').innerHTML=$('h1').value.trim().length<5?'<div class=err>Գրիր հարցը։</div>':'<div class=okm>✅ Ուղարկվեց (դեմո)։ Պատասխանը՝ բոտում։</div>'">Ուղարկել ✅</button><div id="msg"></div>`)}
+function remont(){put(back+`<h1>🔧 Վերանորոգում / ՏՍ</h1><label>Ինչ</label>${chips('r',['ՏՍ (15 օրը մեկ)','Վերանորոգում','Ծախս'],0)}
+ <label>Ինչ է արվել</label><textarea></textarea><label>Գումար</label><input placeholder="դր"><label>Ակտ / չեկի ֆոտո</label><input type="file" accept="image/*" capture="environment">
+ <button class="hot" style="width:100%;margin-top:12px" onclick="$('msg').innerHTML='<div class=okm>✅ Գրանցվեց (դեմո)։ Գնում է տնօրենին և Արմանին։</div>'">Ուղարկել ✅</button><div id="msg"></div>
+ <div class="small" style="margin-top:10px">Հին մեքենայի վերանորոգումը տուգանք չէ։ Տուգանք՝ 5 000, միայն եթե ՏՍ-ն բաց է թողնված և հետո փչացել է։</div>`)}
+function zp(){put(back+`<h1>💰 Աշխատավարձ · շաբաթ</h1><div class="box">
+ <div class="row"><span>Շաբաթական (7 000 × 6)</span><b>42 000</b></div><div class="row"><span>💵 Փող</span><span class="p">+3 840</span></div>
+ <div class="row"><span>🏪 Այցեր 72/108 (դեռ շաբաթը չի փակվել)</span><span>…</span></div><div class="row"><span>🏪 Նոր խանութ</span><span class="p">+1 500</span></div>
+ <div class="row"><span>📷 Լուսանկար</span><span class="p">+800</span></div><div class="row"><span>🚗 Մեքենա</span><span class="p">+0</span></div>
+ <div class="tot"><span>Մինչ այժմ</span><span>51 140 դր</span></div></div><div class="small">Շաբաթը փակվում է շաբաթ օրը։ Այցերի բոնուս/մինուս՝ ըստ 108-ի։</div>`)}
+function marshrut(){const L=[['Մագնիս 1','45+ · 186 400','red'],['Գալա 1','խնդիր #12','yel'],['Մինի Մարկետների Ցանց','45+','red'],['Զանազան 30','դարակ','gry'],['Լուսինե Բադալյան','խոստում 15.12','grn']];
+ put(back+`<h1>🗺 Երթուղի</h1><div class="mut">Ծրագիրը կազմում է ըստ 45+ պարտքերի, խոստումների և խնդիրների։ Շաբաթ՝ ${S.visits_a} / 108</div>`+
+ L.map(x=>`<div class="box" onclick="foto('a')"><div class="row"><b>${x[0]}</b><span class="tag ${x[2]}">${x[1]}</span></div><div class="small">Սեղմիր՝ այց սկսել</div></div>`).join(''))}
+function tim(){const T=[['Ռուդիկ',112,'+14 200'],['Աշոտ 1',109,'+12 900'],['Գրիգոր',88,'+11 400'],['Սաքո',72,'+9 140'],['Սերոժ',61,'+3 100']];
+ put(back+`<h1>📊 Թիմ · շաբաթ</h1>`+T.map((x,i)=>`<div class="box"><div class="row"><b>${i<3?'🏆 ':''}${x[0]}</b><span>${x[1]} այց</span></div><div class="small">Բոնուս ${x[2]}</div></div>`).join(''))}
+function mexen(){put(back+`<h1>🚗 Մեքենաներ</h1><div class="small">Ֆոտոները ստուգում է ծրագիրը (շաբաթ օրը, լվացքից հետո)</div>`+
+ [['Սաքո','✓ ֆոտո','grn','ՏՍ՝ 6 օրից'],['Ռուբո','ՏՍ ուշ 2 օր','yel','հիշեցում ուղարկված'],['Սերոժ','✓ ֆոտո','grn','ՏՍ՝ 11 օրից']].map(x=>`<div class="box"><div class="row"><b>${x[0]}</b><span class="tag ${x[2]}">${x[1]}</span></div><div class="small">${x[3]}</div></div>`).join(''))}
+role(R);
+</script></body></html>
