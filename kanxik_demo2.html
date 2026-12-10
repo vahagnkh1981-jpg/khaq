@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Կանխիկ</title>
+<style>
+/* ДЕМО (10.12, только владельцу): Կանխիկ + 📦 Պահեստ (сколько товара выдали вэнселлеру и сколько осталось). Рабочая форма — kanxik.html, не тронута. Կանխիկ — продажи вне программы (вэнселлер). Владелец 09.12: 4 квадрата — магазин; էժան կաթնաշոռ цена|шт|сумма; Թան 2լ цена|шт|сумма; итог. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f8,#0e1114);--ink:light-dark(#111,#eef1f4);--mut:light-dark(#5b6670,#9aa6b1);--blue:#2aabee;--ok:#1aa34a;--line:light-dark(#d9dee3,#2b333b);--card:light-dark(#fff,#171c21)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;padding:14px}
+h1{font-size:22px;margin:0 0 2px}.mut{color:var(--mut);font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.box h2{font-size:17px;margin:0 0 8px}
+input{font:inherit;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:10px;width:100%}
+input:focus{outline:none;border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--blue);color:var(--blue);background:transparent;border-radius:999px;padding:6px 12px;font:inherit;font-size:15px}
+.chip.on{background:var(--blue);color:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr;gap:8px;align-items:end}
+.row label{font-size:13px;color:var(--mut);display:block;margin-bottom:3px}
+.cell{border:1.5px solid var(--line);border-radius:10px;padding:10px;font-variant-numeric:tabular-nums;background:light-dark(#f7f9fa,#11161b)}
+.sum{font-weight:700}
+.tot{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+.today{font-size:14px;color:var(--mut);margin-top:6px}
+button.send{width:100%;font:inherit;font-weight:700;font-size:18px;padding:14px;border:0;border-radius:12px;background:var(--ok);color:#fff;margin-top:4px}
+button.send:disabled{opacity:.4}
+.stk{color:var(--ok);font-weight:700}.stk.low{color:#d9534f}
+button.pah{width:100%;font:inherit;font-weight:700;padding:12px;border:1.5px solid var(--blue);border-radius:12px;background:transparent;color:var(--blue);margin-top:10px}
+#pbox table{width:100%;border-collapse:collapse;font-size:15px}#pbox td{padding:5px 2px;border-bottom:1px solid var(--line)}#pbox td+td{text-align:right}
+.demo{background:#ffe9a8;color:#5a4300;border-radius:8px;padding:6px 10px;font-size:14px;margin-bottom:8px}
+</style></head><body>
+<div id="demo" class="demo" hidden>🧪 Проба (владелец): запись в зарплату не идёт</div>
+<h1>🧾 Կանխիկ</h1><div class="mut" id="who"></div>
+<button class="pah" onclick="$('pbox').hidden=!$('pbox').hidden">📦 Պահեստ — քեզ մոտ</button>
+<div class="box" id="pbox" hidden><table><tr><td></td><td>Տրված</td><td>Վաճառված</td><td>Մնացել</td></tr>
+<tr><td>էժան կաթնաշոռ</td><td id="g1"></td><td id="v1"></td><td class="stk" id="m1"></td></tr>
+<tr><td>Թան 2լ</td><td id="g2"></td><td id="v2"></td><td class="stk" id="m2"></td></tr></table>
+<div class="today">Առավոտյան ուղարկվում է Telegram-ով։ Չվաճառվածը՝ վերադարձրու պահեստ։</div></div>
+
+<div class="box"><h2>🏪 Խանութ</h2>
+<input id="mag" placeholder="Գրիր խանութի անունը" maxlength="40" autocomplete="off">
+<div class="chips" id="chips"></div></div>
+
+<div class="box"><h2>էժան կաթնաշոռ</h2>
+<div class="row"><div><label>Պահեստ</label><div class="cell stk" id="r1"></div></div><div><label>Գին</label><div class="cell" id="p1"></div></div>
+<div><label>Հատ</label><input id="q1" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+<div><label>Գումար</label><div class="cell sum" id="s1">0</div></div></div></div>
+
+<div class="box"><h2>Թան 2լ</h2>
+<div class="row"><div><label>Պահեստ</label><div class="cell stk" id="r2"></div></div><div><label>Գին</label><div class="cell" id="p2"></div></div>
+<div><label>Հատ</label><input id="q2" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+<div><label>Գումար</label><div class="cell sum" id="s2">0</div></div></div></div>
+
+<div class="box"><div class="tot"><span>Ընդամենը</span><span id="tot">0 դր</span></div>
+<div class="today" id="today"></div></div>
+
+<button class="send" id="send" disabled>✅ Գրանցել</button>
+<script>
+const TG=window.Telegram&&window.Telegram.WebApp;if(TG){try{TG.ready();TG.expand()}catch(e){}}
+const qs=new URLSearchParams(location.search);
+const P1=+qs.get('c1')||1200,P2=+qs.get('c2')||300,TD=+qs.get('td')||0,G1=+qs.get('s1')||0,G2=+qs.get('s2')||0,V1=+qs.get('v1')||0,V2=+qs.get('v2')||0;
+const g=v=>Math.round(v).toLocaleString('ru-RU').replace(/ /g,' ');
+const $=id=>document.getElementById(id);
+$('who').textContent=qs.get('n')||'';$('demo').hidden=qs.get('demo')!=='1';
+$('p1').textContent=g(P1);$('p2').textContent=g(P2);
+$('today').textContent='Այսօր արդեն գրանցված՝ '+g(TD)+' դր';
+(qs.get('sh')||'').split('|').filter(Boolean).forEach(s=>{const b=document.createElement('button');b.className='chip';b.textContent=s;
+ b.onclick=()=>{$('mag').value=s;upd()};$('chips').appendChild(b)});
+function num(id){const v=parseFloat(($(id).value||'').replace(',','.'));return v>0?v:0}
+function upd(){const a=num('q1')*P1,b=num('q2')*P2;const r1=G1-V1-num('q1'),r2=G2-V2-num('q2');
+ $('r1').textContent=g(r1);$('r2').textContent=g(r2);$('m1').textContent=g(G1-V1);$('m2').textContent=g(G2-V2);
+ $('r1').classList.toggle('low',r1<0);$('r2').classList.toggle('low',r2<0);$('s1').textContent=g(a);$('s2').textContent=g(b);$('tot').textContent=g(a+b)+' դր';
+ [...document.querySelectorAll('.chip')].forEach(c=>c.classList.toggle('on',c.textContent===$('mag').value.trim()));
+ $('send').disabled=!($('mag').value.trim()&&(a+b)>0)}
+['mag','q1','q2'].forEach(id=>$(id).addEventListener('input',upd));
+$('send').onclick=()=>{const s=JSON.stringify({t:'kanxik',m:$('mag').value.trim().slice(0,40),q1:num('q1'),q2:num('q2')});
+ document.body.insertAdjacentHTML('beforeend','<div class="box" style="background:#e6f6ec;color:#16612f">✅ Գրանցվեց (դեմո)։ Պահեստի մնացորդը թարմացավ։</div>')};
+$('g1').textContent=g(G1);$('g2').textContent=g(G2);$('v1').textContent=g(V1);$('v2').textContent=g(V2);
+upd();
+</script></body></html>
