@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="hy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Դեմո</title>
+<style>
+/* ДЕМО v12 (10.12): Аршак/Арман — свои кнопки + 👥 Վաճառողներ (экраны вэнселлера из v11). Было v11: бонусы детально — по магазинам, суммам, времени фото, причине минуса. Было v10: Բոնուս — каждая строка с расчётом; Աշխատավարձ — отдельный полный расчёт. Было v9: Պահեստ внутри Կանխիկ (kanxik_demo2.html); Խանութի խնդիր — форма с полем магазина. Было v8: Կանխիկ без готовых магазинов; 📦 Պահեստ; бонусы 🟢/🔴/🟡 по дню и неделе; Հարց без списка магазинов. Было v7: Կանխիկ = вчерашняя форма kanxik.html; Բացատրություն → ❓ Հարց (խանութի խնդիր / հարց); фото-магазины из обычного маршрута дня недели. Было v6: кнопки вэнселлера по решениям владельца 19:39 — Իմ օրը+фото-задания, красные+жёлтые, Չմտած, Բոնուս և աշխատավարձ (по дням, итог недели), Կանխիկ, Բացատրություն (3 варианта), Մեքենա (фото, дизель, ремонты) */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:#c9d9e6;display:flex;flex-direction:column}
+.hd{background:#517da2;color:#fff;padding:10px 14px;font-weight:700}.hd small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.demo{background:#ffd76a;color:#000;font-size:12px;text-align:center;padding:3px}
+#chat{flex:1;overflow-y:auto;padding:10px}
+.m{max-width:85%;padding:8px 11px;border-radius:14px;margin:5px 0;white-space:pre-line;box-shadow:0 1px 1px #0002}
+.bot{background:#fff;border-bottom-left-radius:4px}
+.me{background:#e1fec6;margin-left:auto;border-bottom-right-radius:4px}
+.inl{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px;max-width:85%}
+.inl button{flex:1 1 40%;background:#ffffffcc;border:0;border-radius:9px;padding:8px;font:inherit;font-size:14px;color:#2a6fa0;font-weight:600}
+#kb{background:#eef1f4;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#kb button{background:#fff;border:0;border-radius:9px;padding:13px 4px;font:inherit;font-size:15px;font-weight:600;color:#222;box-shadow:0 1px 1px #0002}
+#kb button.w{grid-column:span 2}#kb button.n{background:#fff7d6}
+#in{display:none;background:#fff;padding:6px;gap:6px}
+#in input{flex:1;font:inherit;border:1px solid #ccd;border-radius:18px;padding:9px 12px}
+#in button{border:0;background:#517da2;color:#fff;border-radius:18px;padding:0 14px;font-size:18px}
+.m img{max-width:100%;border-radius:10px;display:block;margin-top:4px}</style></head><body>
+<div class="hd" id="hd"></div><div class="demo">ԴԵՄՈ · միայն տնօրենի համար · ոչինչ չի ուղարկվում</div>
+<div id="chat"></div><div id="in"><input id="txt" placeholder="Գրիր…"><button onclick="sendTxt()">➤</button></div><div id="kb"></div>
+<script>
+const TG=window.Telegram&&window.Telegram.WebApp;if(TG){try{TG.ready();TG.expand()}catch(e){}}
+const $=s=>document.getElementById(s);
+let wait=null,F=0;
+function bot(t,btns){const d=document.createElement('div');d.className='m bot';d.textContent=t;$('chat').appendChild(d);
+ if(btns){const b=document.createElement('div');b.className='inl';btns.forEach(([l,fn,keep])=>{const x=document.createElement('button');x.textContent=l;x.onclick=()=>{if(b.dataset.used)return;if(!keep){b.dataset.used=1;b.style.opacity=.5;me(l);setTimeout(fn,300)}else fn()};b.appendChild(x)});$('chat').appendChild(b)}
+ $('chat').scrollTop=1e6;return d}
+function me(t){const d=document.createElement('div');d.className='m me';d.textContent=t;$('chat').appendChild(d);$('chat').scrollTop=1e6;return d}
+function ask(t,min,fn){bot(t);wait={min,fn};$('in').style.display='flex';$('txt').value='';$('txt').focus()}
+function sendTxt(){const t=$('txt').value.trim();if(!wait||!t)return;me(t);if(t.length<wait.min){setTimeout(()=>bot('✍️ Քիչ է գրված։ Գրիր ավելի մանրամասն։'),300);$('txt').value='';return}
+ const w=wait;wait=null;$('in').style.display='none';setTimeout(()=>w.fn(t),300)}
+$('txt').addEventListener('keydown',e=>{if(e.key=='Enter')sendTxt()});
+function kb(rows){$('kb').innerHTML='';rows.forEach(row=>row.forEach(([l,fn,n])=>{const x=document.createElement('button');x.textContent=l;if(row.length==1)x.classList.add('w');if(n)x.classList.add('n');
+ x.onclick=()=>{if(wait){wait=null;$('in').style.display='none'}me(l);setTimeout(fn,250)};$('kb').appendChild(x)}))}
+const SH=['Մագնիս 1','Գալա 1','Զանազան 30'];
+const shops=fn=>SH.map(s=>[s,()=>fn(s)]).concat([['Այլ խանութ',()=>fn('Այլ')]]);
+// настоящая камера: скрытое поле, открывается по кнопке
+const cam=document.createElement('input');cam.type='file';cam.accept='image/*';cam.setAttribute('capture','environment');cam.style.display='none';document.body.appendChild(cam);
+let camDone=null;
+cam.onchange=()=>{const f=cam.files[0];if(!f)return;const d=me('');const im=document.createElement('img');im.src=URL.createObjectURL(f);d.appendChild(im);cam.value='';const fn=camDone;camDone=null;
+ const t=new Date().toLocaleTimeString('hy-AM',{hour:'2-digit',minute:'2-digit'});
+ const fin=g=>{if(fn=='այց'){bot(`✅ Այցը գրանցվեց\n🕒 ${t}\n${g}\nԱյցեր շաբաթում՝ 53 / 108`);return}if(fn=='մեքենա'){bot(`✅ Մեքենայի ֆոտոն ընդունվեց\n🕒 ${t}\n${g}\nԾրագիրը կստուգի։`);return}F++;bot(`✅ Ֆոտոն ընդունվեց՝ ${fn}\n🕒 ${t}\n${g}\nԱյսօրվա ֆոտո՝ ${Math.min(F,2)} / 2 · +100 դր`)};
+ if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>fin(`📍 Տեղը՝ ${p.coords.latitude.toFixed(4)}, ${p.coords.longitude.toFixed(4)}`),()=>fin('📍 Տեղը՝ չհաջողվեց (դեմոյում՝ թույլտվություն չկա)'),{timeout:8000});else fin('📍 Տեղը՝ —')};
+function foto(){bot('📷 Ո՞ր խանութ։',shops(s=>{bot('Սեղմիր «📷 Նկարել» — կբացվի տեսախցիկը։ Նկարիր դարակը։',[['📷 Նկարել',()=>{camDone=s;cam.click()},1]])}))}
+let h=`👤 Սաքո · 17.12.2026\n\n`;
+function probForm(){const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;background:#f4f6f8;z-index:9;overflow:auto;padding:0 14px 20px';
+ w.innerHTML='<div style="margin:0 -14px 10px;background:#517da2;color:#fff;padding:12px;font-weight:700" id="pb">← Հետ</div><h2 style="margin:6px 0">🏪 Խանութի խնդիր</h2>'+
+ ['Խանութ|pf1|Գրիր խանութի անունը','Ի՞նչ է կատարվել|pf2|Օր.՝ չի վճարում, խոստացել է…','Ի՞նչ ես արդեն արել|pf3|Զանգ, այց…'].map((x,i)=>{const[a,id,ph]=x.split('|');return `<label style="display:block;font-size:13px;color:#5b6670;margin:12px 0 4px">${a}</label>`+(i?`<textarea id="${id}" placeholder="${ph}" style="width:100%;min-height:70px;font:inherit;border:1.5px solid #d9dee3;border-radius:10px;padding:10px"></textarea>`:`<input id="${id}" placeholder="${ph}" style="width:100%;font:inherit;border:1.5px solid #2aabee;border-radius:10px;padding:10px">`)}).join('')+
+ '<button id="ps" style="width:100%;margin-top:14px;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;background:#1aa34a;color:#fff">✅ Ուղարկել Արշակին</button><div id="pm" style="color:#d9534f;margin-top:8px"></div>';
+ document.body.appendChild(w);w.querySelector('#pb').onclick=()=>w.remove();setTimeout(()=>w.querySelector('#pf1').focus(),100);
+ w.querySelector('#ps').onclick=()=>{const a=w.querySelector('#pf1').value.trim(),b=w.querySelector('#pf2').value.trim(),c=w.querySelector('#pf3').value.trim();
+  if(a.length<2||b.length<10||c.length<5){w.querySelector('#pm').textContent='Լրացրու բոլոր 3 դաշտերը։';return}
+  w.remove();me('🏪 '+a+'\n'+b+'\nԱրել եմ՝ '+c);setTimeout(()=>bot(`✅ Ուղարկվեց Արշակին՝ ${a}\nՊատասխանը կգա այստեղ։`),300)}}
+function kanForm(){const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;background:#fff;z-index:9;display:flex;flex-direction:column';
+ w.innerHTML='<button style="border:0;background:#517da2;color:#fff;padding:12px;font:inherit;font-weight:700;text-align:left">← Հետ (դեմո)</button><iframe style="flex:1;border:0;width:100%" src="kanxik_demo2.html?n='+encodeURIComponent('Սաքո')+'&c1=1200&c2=240&td=0&s1=100&s2=210&v1=35&v2=80&sh=&demo=1"></iframe>';
+ w.firstChild.onclick=()=>w.remove();document.body.appendChild(w)}
+function kan(){bot('🧾 Կանխիկ — ծրագրից դուրս վաճառք\nԸնտրիր խանութը 👇',[['Մագնիս 1',()=>kt('Մագնիս 1')],['Գալա 1',()=>kt('Գալա 1')],['➕ Նոր խանութ',()=>ask('Գրիր խանութի անունը 👇',2,s=>kt(s))]])}
+const KC={'էժան կաթնաշոռ':1200,'Թան 2լ':240};let KT=0;
+function kt(s){bot(`🏪 ${s}\nԸնտրիր ապրանքը 👇\nէժան կաթնաշոռ — 1200 դր\nԹան 2լ — 240 դր (Սաքո)`,Object.keys(KC).map(p=>[p,()=>ask(`${p} — ${KC[p]} դր հատը։ Գրիր քանի հատ (թիվ) 👇`,1,q=>{const n=parseInt(q)||0,sm=n*KC[p];KT+=sm;bot(`✅ Գրանցվեց՝ ${p} × ${n} = ${sm.toLocaleString('ru')} դր\n📋 Այսօր Կանխիկ՝ ${KT.toLocaleString('ru')} դր`)})]))}
+const SELLER_ROWS=()=>[
+ [['📊 Իմ օրը',()=>{bot(h+`📊 Իմ օրը\n• Վաճառք՝ 412 300 դրամ\n• Խանութ այսօր՝ 19 · շաբաթ՝ 64 / 108 ✅\n• Վերադարձ՝ 21 400 դրամ (5.2%) ✅\n• Հավաքած գումար՝ 384 000 դրամ\n• Ամսվա պլան՝ 96% ❌\n\n📷 Այսօր նկարիր դարակը (2 խանութ՝ քո հինգշաբթի օրվա սովորական երթուղուց)՝\n• Գալա 1\n• Զանազան 30`,[['📷 Գալա 1',()=>{camDone='Գալա 1';cam.click()},1],['📷 Զանազան 30',()=>{camDone='Զանազան 30';cam.click()},1]])}],['🔴 Կարմիր խանութներ',()=>bot(h+'🔴 Կարմիր խանութներ — 2 (նոր ապրանք միայն կանխիկով)\n• 1043 · Մագնիս 1\n   պարտք 186 400 · սահման 120 000 · ավել 66 400\n• 1187 · Գալա 1\n   պարտք 98 000 · սահման 80 000 · ավել 18 000\n\n🟡 Դեղին խանութներ — 2 (մոտ են սահմանին)\n• 1302 · Զանազան 30\n   պարտք 71 000 · սահման 80 000 · մնաց 9 000\n• 1415 · Մինի Մարկետ 4\n   պարտք 52 000 · սահման 60 000 · մնաց 8 000')]],
+ [['🚪 Չմտած խանութներ',()=>bot(h+'🚪 15+ օր չես մտել — 1 խանութ (−5000)\n⛔ 2210 · Զանազան 30 — պարտք 24 000')],['💰 Բոնուս և աշխատավարձ',bonus]],
+ [['🧾 Կանխիկ',kanForm],['❓ Հարց',()=>bot('❓ Ընտրիր 👇',[
+   ['🏪 Խանութի խնդիր',probForm],
+   ['❓ Հարց',()=>ask('Գրիր հարցը։',5,()=>bot('✅ Հարցը ուղարկվեց։ Պատասխանը կգա այստեղ։'))]])]],
+ [['🚗 Մեքենա',()=>bot(h+`🚗 Մեքենա · 35 XX 123 · դեկտեմբեր
+
+📷 Շաբաթվա ֆոտո՝ 12.12 ✓ · հաջորդը՝ 19.12 (շաբաթ)
+🔧 ՏՍ՝ 6 օրից (15 օրը մեկ)
+
+⛽ Դիզել (1–17.12)
+• Լցրած՝ 236 լ · 108 000 դր
+• Կմ՝ 1 970 → 12,0 լ / 100 կմ
+• Թիմի միջինը՝ 11,2 լ / 100 կմ
+
+🔧 Վերանորոգում այս ամիս
+• 05.12 · յուղ + ֆիլտր (ՏՍ) · 18 000
+• 11.12 · արգելակի կոճղակներ · 24 000
+Ընդամենը՝ 42 000 դր`,[['📷 Շաբաթվա ֆոտո',()=>{camDone='մեքենա';cam.click()},1],['🔧 Վերանորոգում / ՏՍ',()=>bot('Ի՞նչ է։',[['🔧 ՏՍ',()=>rem('ՏՍ')],['🛠 Վերանորոգում',()=>rem('Վերանորոգում')]])]])]]];
+function rem(k){ask(`${k}՝ գրիր ինչ է արվել 👇`,3,w=>ask('Գրիր գումարը (դր) 👇',1,s=>bot('📷 Նկարիր ակտը / չեկը։',[['📷 Նկարել',()=>{camDone='մեքենա';cam.click();setTimeout(()=>bot(`✅ Գրանցվեց՝ ${k} · ${w} · ${s} դր\n📨 Ուղարկվեց տնօրենին և Արմանին Telegram-ով\nԱմսվա ծախսը մեքենայի վրա կավելանա։`),1500)},1]])))}
+
+const DAY={
+ 'Երեկ · Չրք 16.12':`🟢 ՊԼՅՈՒՍ  +5 340
+
+💵 Հավաքած գումար  354 000 × 1% = +3 540
+   • Մագնիս 1 — 120 000 (կանխիկ)
+   • Զանազան 30 — 86 000 (կանխիկ)
+   • Մինի Մարկետ 4 — 64 000 (փոխանցում)
+   • Լուսինե — 48 000 (կանխիկ)
+   • ևս 6 խանութ — 36 000
+
+💵 45+ օրվա պարտքից  20 000 × 0,5% = +100
+   • Զանազան 30 — 20 000 (պարտքը 52 օրվա)
+
+📷 Դարակի ֆոտո  2 × 100 = +200
+   • Գալա 1 — 10:42 ✓ տեղը ճիշտ
+   • Զանազան 30 — 13:15 ✓ տեղը ճիշտ
+
+✅ Մաքուր օր  +1 500
+   ✓ նոր 45+ պարտք չկա
+   ✓ ֆոտոները 2/2
+   ✓ կարմիր խանութին նոր ապրանք պարտքով չի տրվել
+
+🔴 ՄԻՆՈՒՍ  0
+   չկա ✅
+
+🟡 ՈՒՇԱԴՐՈՒԹՅՈՒՆ
+   🏪 Այցեր երեկ՝ 21 · շաբաթում՝ 45 / 108
+      (շաբաթ օրը՝ (այցեր − 108) × 100)
+   🚪 Բարեկամ 7 — 13 օր չես մտել → 15-րդ օրը −5 000
+   🔁 Վերադարձ երեկ՝ 4,8% (նորմա՝ 10%) ✓
+
+━━━━━━━━
+✅ ՕՐՎԱ ԻՏՈԳ՝ +5 340 դր`,
+ 'Այսօր · Հնգ 17.12 (մինչ այժմ)':`🟢 ՊԼՅՈՒՍ  +4 040
+
+💵 Հավաքած գումար  384 000 × 1% = +3 840
+   • Գալա 1 — 150 000 (կանխիկ)
+   • Արմենիա 12 — 110 000 (փոխանցում)
+   • ևս 7 խանութ — 124 000
+
+📷 Դարակի ֆոտո  2 × 100 = +200
+   • Գալա 1 — 11:05 ✓
+   • Մագնիս 1 — 12:40 ✓
+
+🔴 ՄԻՆՈՒՍ  0 (առայժմ)
+
+🟡 ՈՒՇԱԴՐՈՒԹՅՈՒՆ
+   🏪 Այցեր այսօր՝ 19 · շաբաթում՝ 64 / 108
+      մնաց 44 այց, 2 օր
+   🔴 Մագնիս 1 — կարմիր խանութ, ապրանք միայն կանխիկով
+   ⏳ Օրը դեռ փակված չէ, «մաքուր օր»-ը կհաշվվի երեկոյան
+
+━━━━━━━━
+✅ ՄԻՆՉ ԱՅԺՄ՝ +4 040 դր`};
+
+const fm=v=>v.toLocaleString('ru-RU').replace(/ /g,' ');
+function den(k){return `💰 ԲՈՆՈՒՍ · ${k}\n\n`+DAY[k]}
+function ned(){return `📅 ԲՈՆՈՒՍ · շաբաթ 14–19.12 (մինչ այժմ)\n\nԵրկ 14.12  🟢 +3 820  🔴 −500  → +3 320
+   (🔴 Գալա 1՝ նոր 45+ պարտք −500, մաքուր օր չէ)\nԵրք 15.12  🟢 +4 980  🔴 −5 200 → −220
+   (🔴 Բարեկամ 3՝ 15 օր չմտած −5 000, ֆոտո 0/2 −200)\nՉրք 16.12  🟢 +5 340  🔴 0  → +5 340 ✅\nՀնգ 17.12  🟢 +4 040  🔴 0  → +4 040\n\n🟢 Պլյուս՝ +18 180\n🔴 Մինուս՝ −5 700\n\nԸստ տեսակի՝\n💵 Հավաքած 1 398 000 × 1% = +13 980\n💵 45+ պարտքից (Զանազան 30) = +100\n📷 Ֆոտո 6 / 8 → +600 և −200\n✅ Մաքուր օր 1 / 3 → +1 500\n🏪 Նոր խանութ (Արմենիա 12) → +2 000\n❌ Նոր 45+ պարտք (Գալա 1) → −500\n🚪 15 օր չմտած (Բարեկամ 3) → −5 000\n━━━━━━━━\nԲոնուս շաբաթում՝ +12 480 դր`}
+function zp(){return `💵 ԱՇԽԱՏԱՎԱՐՁ · շաբաթ 14–19.12
+
+1️⃣ Շաբաթական (հաստատուն)
+   7 000 × 6 օր = 42 000
+
+2️⃣ Բոնուսներ 🟢 +18 180
+   💵 Հավաքած 1 398 000 × 1% = +13 980
+   💵 45+ պարտքից 20 000 × 0,5% = +100
+   📷 Դարակի ֆոտո 6 × 100 = +600
+   ✅ Մաքուր օր 1 × 1 500 = +1 500
+   🏪 Նոր խանութ 1 × 2 000 = +2 000
+
+3️⃣ Մինուսներ 🔴 −5 700
+   📷 Ֆոտո չկա 2 × 100 = −200
+   ❌ Նոր 45+ պարտք 1 × 500 = −500
+   🚪 15 օր չմտած 1 × 5 000 = −5 000
+
+4️⃣ Այցեր (շաբաթ օրը)
+   (այցեր − 108) × 100
+   հիմա 64 → եթե մնա այսպես՝ −4 400
+   եթե 108՝ 0, եթե 120՝ +1 200
+
+5️⃣ Վերադարձ (ամսվա վերջում)
+   հատով՝ (10% − քո %) × 2 500
+   դույլ՝ (3% − քո %) × 2 500
+   հիմա 5,2% → +12 000 (ամսվա)
+
+━━━━━━━━
+💵 ՄԻՆՉ ԱՅԺՄ՝ 42 000 + 18 180 − 5 700 = 54 480 դր
+Շաբաթ օրը կավելանա այցերի հաշվարկը։`}
+function bonus(){const B=[['🔙 Երեկ',()=>bot(den('Երեկ · Չրք 16.12'),B)],['📍 Այսօր',()=>bot(den('Այսօր · Հնգ 17.12 (մինչ այժմ)'),B)],['📅 Շաբաթ',()=>bot(ned(),B)],['💵 Աշխատավարձ',()=>bot(zp(),B)]].map(x=>[x[0],x[1],1]);bot(den('Երեկ · Չրք 16.12'),B)}
+function pahest(){bot(`📦 Պահեստ · քեզ մոտ · 17.12 առավոտ
+
+Ապրանք — մնացորդ · օրական վաճառք
+🟢 Մածուն 0,5լ — 120 հատ · ~40/օր
+🟢 Թան 1լ — 60 հատ · ~25/օր
+🟢 Կաթնաշոռ 400գ — 45 հատ · ~15/օր
+🟡 Թթվասեր 200գ — 30 հատ · ~3/օր (ժամկետ՝ 19.12)
+🔴 Կաթնաշոռ դույլ — 8 հատ · 0 վաճառք 6 օր
+🔴 Սերուցք 200գ — 14 հատ · 1/օր
+
+🔴 Չի վաճառվում՝ Կաթնաշոռ դույլ, Սերուցք
+→ առաջարկիր խանութներին կամ վերադարձրու պահեստ (ավելորդ մի վերցրու)`)}
+
+const R=new URLSearchParams(location.search).get('r')||'a';
+const VAN=['Ռուդիկ','Աշոտ 1','Գրիգոր','Սաքո','Ռուբո','Սերոժ','Անուշավան','Անդրանիկ','Վարդան'];
+function picker(home){bot('👥 Ընտրիր վաճառողին 👇');const rows=[];for(let i=0;i<VAN.length;i+=3)rows.push(VAN.slice(i,i+3).map(n=>[n,()=>{h=`👤 ${n} · 17.12.2026\n\n`;bot(`Հիմա տեսնում ես ինչպես ${n}-ն 👇`);kb(SELLER_ROWS().concat([[['↩️ Ընտրել վաճառող',()=>picker(home)],['🏠 Գլխավոր',home]]]))}]));rows.push([['🏠 Գլխավոր',home]]);kb(rows)}
+const PR={a:[
+ ['Գալա 1','Սաքո','11.12','Տնօրենը 3 անգամ խոստացել է, չի վճարում։','2 զանգ, 1 այց'],
+ ['Մոնչ','Ռուբո','12.12','Վերադարձը մեծ է, ժամկետը կարճ է ասում։','Դարակը ստուգել եմ, ֆոտո']],
+ m:[['Ցանց Ա','Արշակ','13.12','Ցանցը վճարում է 60 օրից, պայմանագիրը 30 օր է։','Այց հաշվապահին, գրավոր նամակ']]};
+function inbox(r,home){const L=PR[r];if(!L.length){bot('📥 Բաց խնդիր չկա ✅');return}
+ L.forEach((p,i)=>bot(`📥 Խնդիր ${p[1]}ից · ${p[2]} · ⏳ մնաց ${40-i*9} ժամ\n\n🏪 ${p[0]}\nԽնդիրը՝ ${p[3]}\nԱրել է՝ ${p[4]}`,
+  (r=='a'?[['✅ Վերցնում եմ',()=>ask('Գրիր՝ ինչ ես անելու և երբ։',5,()=>bot('✅ Գրանցվեց։ Վաճառողը կտեսնի։'))],['➡️ Արմանին',()=>ask('Գրիր՝ ինչ ես արել և ինչ ես սպասում Արմանից։',15,()=>bot('✅ Ուղարկվեց Արմանին։'))]]:[])
+  .concat([['✅ Լուծված',()=>ask('Գրիր՝ ինչ որոշվեց։',10,()=>bot('✅ Լուծված։ Բոլորը կտեսնեն որոշումը։'))],['↩️ Քիչ տվյալ',()=>ask('Գրիր՝ ինչ պետք է լրացնի։',5,()=>bot('↩️ Վերադարձվեց։'))]])))}
+const fotoA=()=>{camDone='այց';cam.click()};
+if(R=='a'){const home=()=>{kb([
+ [['📊 Իմ օրը',()=>bot(`👤 Արշակ · 17.12.2026\n\n📊 Իմ օրը\n• Այցեր այսօր՝ 14 · շաբաթ՝ 52 / 108\n• 45+ պարտքից հավաքած՝ 210 000\n• Խոստումներ այսօր՝ 3 (2 կատարված, 1 սպասում)\n• Փոխանցումով վճարումներ՝ 6 / 6 ստուգված ✓\n• Բաց խնդիրներ՝ 2\n\n🗺 Այսօրվա երթուղի (ծրագրից)՝\n• Մագնիս 1 — 45+ · 186 400\n• Մինի Մարկետների Ցանց — 45+ · 94 000\n• Լուսինե Բադալյան — խոստացել էր այսօր\n• Գալա 1 — խնդիր Սաքոյից\n\nՅուրաքանչյուր այց՝ ֆոտո + տեղ 👇`,[['📷 Այց (ֆոտո)',fotoA,1]])],['👥 Վաճառողներ',()=>picker(home)]],
+ [['📥 Խնդիրներ',()=>inbox('a',home)],['💰 Բոնուս և աշխատավարձ',()=>bot(`💰 ԲՈՆՈՒՍ · Արշակ · Երեկ 16.12
+
+🟢 ՊԼՅՈՒՍ  +6 900
+💵 45+ պարտքից հավաքած  310 000 × 1% = +3 100
+   • Մագնիս 1 — 150 000
+   • Զովք 3 — 90 000
+   • Լուսինե Բադալյան — 70 000
+🤝 Կատարված խոստում  2 × 500 = +1 000
+   • Զովք 3 — 90 000, 15.12-ին խոստացել էր ✓
+   • Լուսինե Բադալյան — 70 000 ✓
+📥 Լուծված խնդիր 48 ժամում  2 × 1 000 = +2 000
+   • Գալա 1 (Սաքո) · Մոնչ (Ռուբո)
+🏦 Փոխանցումներ ստուգված 6 / 6  +800
+
+🔴 ՄԻՆՈՒՍ  −1 000
+❌ Խախտված խոստում
+   • Մինի Մարկետների Ցանց — 50 000, 16.12 չվճարեց
+
+🟡 ՈՒՇԱԴՐՈՒԹՅՈՒՆ
+   🏪 Այցեր շաբաթում՝ 38 / 108 (շաբաթ օրը՝ (այցեր − 108) × 100)
+   ⏳ Ռուբոյի խնդիրը — մնաց 31 ժամ
+
+━━━━━━━━
+✅ ՕՐՎԱ ԻՏՈԳ՝ +5 900 դր
+
+💵 ԱՇԽԱՏԱՎԱՐՁ · շաբաթ 14–19.12
+Շաբաթական՝ 7 000 × 6 = 42 000
+Բոնուս մինչ այժմ՝ 🟢 +21 400 · 🔴 −3 000
+💵 Մինչ այժմ՝ 60 400 դր`)]],
+ [['📷 Այց',fotoA],['❓ Հարց',()=>ask('❓ Գրիր հարցը տնօրենին։',5,()=>bot('✅ Ուղարկվեց։'))]]])};
+ $('hd').innerHTML='🧭 Araratyan bot<small>Արշակ · մենեջեր</small>';
+ bot('☀️ Բարի լույս, Արշակ\n\n💰 Երեկ՝ 🟢 +6 900 · 🔴 −1 000 → +5 900 դր\n🗺 Այսօրվա երթուղին՝ 📊 Իմ օրը\n📥 Բաց խնդիրներ՝ 2\n\n👥 Վաճառողներ՝ տես ցանկացած վաճառողի այնպես, ինչպես նա է տեսնում։');home()}
+if(R=='m'){const home=()=>{kb([
+ [['📊 Թիմի օրը',()=>bot(`👤 Արման · 17.12.2026\n\n📊 Թիմի օրը (երեկ)\n• Վաճառք՝ 4,3 մլն · պլան 4,6 մլն (93%)\n• Վերադարձ՝ 5,8%\n• Այցեր՝ 162 / 162 (9 × 18) · շաբաթ՝ 430 / 972\n• Նոր 45+ պարտք՝ 3 խանութ\n\n🔴 Ուշադրություն՝\n• Սերոժ — վերադարձ 10,6%\n• Ռուբո — 45+ պարտք 2,9 մլն\n• Ցանց Ա — 60 օր չի վճարում\n\n🏆 Լավագույն 3 շաբաթում՝ Ռուդիկ · Աշոտ 1 · Գրիգոր`)],['👥 Վաճառողներ',()=>picker(home)]],
+ [['📥 Խնդիրներ',()=>inbox('m',home)],['💰 Բոնուս և աշխատավարձ',()=>bot(`💰 ԲՈՆՈՒՍ · Արման · Երեկ 16.12
+
+🟢 ՊԼՅՈՒՍ  +5 000
+📥 Լուծված խնդիր 48 ժամում  1 × 2 000 = +2 000
+   • Գալա 1 — մատակարարում միայն կանխիկով, պարտքի գրաֆիկ
+🏬 Ցանցերից հավաքած  300 000 × 1% = +3 000
+   • Ցանց Ա — 300 000
+
+🔴 ՄԻՆՈՒՍ  −2 000
+⏰ Ուշացած խնդիր (48 ժամից ավել)
+   • Մոնչ — 52 ժամ
+
+🟡 ՈՒՇԱԴՐՈՒԹՅՈՒՆ
+   🚗 Ռուբո — ՏՍ ուշ 2 օր
+   📈 Թիմի պլան շաբաթում՝ 91%
+
+━━━━━━━━
+✅ ՕՐՎԱ ԻՏՈԳ՝ +3 000 դր
+
+💵 ԱՇԽԱՏԱՎԱՐՁ · շաբաթ 14–19.12
+Շաբաթական՝ 7 000 × 6 = 42 000
+Աշխատավարձ (ամսական)՝ 200 000
+Բոնուս մինչ այժմ՝ 🟢 +14 000 · 🔴 −4 000
+Շաբաթի վերջում՝ + թիմի պլան (100%-ից ավել՝ պլյուս)`)]],
+ [['🚗 Մեքենաներ',()=>bot('🚗 Մեքենաներ · դեկտեմբեր\n\n📷 Շաբաթվա ֆոտո՝ 8 / 9 (Վարդան չկա)\n🔧 ՏՍ ուշացած՝ Ռուբո (2 օր)\n🔧 Վերանորոգում ամսում՝ 3 · 66 000 դր\n   • Սաքո — արգելակ · 24 000\n   • Ռուբո — յուղ + ֆիլտր · 18 000\n   • Սերոժ — անվադող · 24 000\n⛽ Դիզել՝ 2 140 լ · ամենաշատը՝ Ռուբո 13,4 լ/100կմ')],['❓ Հարց',()=>ask('❓ Գրիր հարցը տնօրենին։',5,()=>bot('✅ Ուղարկվեց։'))]]])};
+ $('hd').innerHTML='🎯 Araratyan bot<small>Արման · վաճառքի տնօրեն</small>';
+ bot('☀️ Բարի լույս, Արման\n\n💰 Երեկ՝ 🟢 +5 000 · 🔴 −2 000 → +3 000 դր\n📥 Քեզ փոխանցված խնդիրներ՝ 1\n📈 Թիմ՝ 93% պլանից\n\n👥 Վաճառողներ՝ տես ցանկացած վաճառողի այնպես, ինչպես նա է տեսնում։');home()}
+</script></body></html>
