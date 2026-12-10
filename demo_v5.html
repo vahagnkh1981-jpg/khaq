@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Դեմո</title>
+<style>
+/* ДЕМО v5 (10.12): вчерашние 8 кнопок вэнселлера; Բացատրություն = объяснение/проблема/вопрос в одной кнопке; + 📷 Ֆոտո (настоящая камера), 🚗 Մեքենա (дизель за месяц); в красных — и жёлтые. Только для владельца. Ничего не сохраняет и не отправляет. */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;background:#c9d9e6;display:flex;flex-direction:column}
+.hd{background:#517da2;color:#fff;padding:10px 14px;font-weight:700}.hd small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.demo{background:#ffd76a;color:#000;font-size:12px;text-align:center;padding:3px}
+#chat{flex:1;overflow-y:auto;padding:10px}
+.m{max-width:85%;padding:8px 11px;border-radius:14px;margin:5px 0;white-space:pre-line;box-shadow:0 1px 1px #0002}
+.bot{background:#fff;border-bottom-left-radius:4px}
+.me{background:#e1fec6;margin-left:auto;border-bottom-right-radius:4px}
+.inl{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px;max-width:85%}
+.inl button{flex:1 1 40%;background:#ffffffcc;border:0;border-radius:9px;padding:8px;font:inherit;font-size:14px;color:#2a6fa0;font-weight:600}
+#kb{background:#eef1f4;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#kb button{background:#fff;border:0;border-radius:9px;padding:13px 4px;font:inherit;font-size:15px;font-weight:600;color:#222;box-shadow:0 1px 1px #0002}
+#kb button.w{grid-column:span 2}#kb button.n{background:#fff7d6}
+#in{display:none;background:#fff;padding:6px;gap:6px}
+#in input{flex:1;font:inherit;border:1px solid #ccd;border-radius:18px;padding:9px 12px}
+#in button{border:0;background:#517da2;color:#fff;border-radius:18px;padding:0 14px;font-size:18px}
+.m img{max-width:100%;border-radius:10px;display:block;margin-top:4px}</style></head><body>
+<div class="hd" id="hd"></div><div class="demo">ԴԵՄՈ · միայն տնօրենի համար · ոչինչ չի ուղարկվում</div>
+<div id="chat"></div><div id="in"><input id="txt" placeholder="Գրիր…"><button onclick="sendTxt()">➤</button></div><div id="kb"></div>
+<script>
+const TG=window.Telegram&&window.Telegram.WebApp;if(TG){try{TG.ready();TG.expand()}catch(e){}}
+const $=s=>document.getElementById(s);
+let wait=null,F=2;
+function bot(t,btns){const d=document.createElement('div');d.className='m bot';d.textContent=t;$('chat').appendChild(d);
+ if(btns){const b=document.createElement('div');b.className='inl';btns.forEach(([l,fn,keep])=>{const x=document.createElement('button');x.textContent=l;x.onclick=()=>{if(b.dataset.used)return;if(!keep){b.dataset.used=1;b.style.opacity=.5;me(l);setTimeout(fn,300)}else fn()};b.appendChild(x)});$('chat').appendChild(b)}
+ $('chat').scrollTop=1e6;return d}
+function me(t){const d=document.createElement('div');d.className='m me';d.textContent=t;$('chat').appendChild(d);$('chat').scrollTop=1e6;return d}
+function ask(t,min,fn){bot(t);wait={min,fn};$('in').style.display='flex';$('txt').value='';$('txt').focus()}
+function sendTxt(){const t=$('txt').value.trim();if(!wait||!t)return;me(t);if(t.length<wait.min){setTimeout(()=>bot('✍️ Քիչ է գրված։ Գրիր ավելի մանրամասն։'),300);$('txt').value='';return}
+ const w=wait;wait=null;$('in').style.display='none';setTimeout(()=>w.fn(t),300)}
+$('txt').addEventListener('keydown',e=>{if(e.key=='Enter')sendTxt()});
+function kb(rows){$('kb').innerHTML='';rows.forEach(row=>row.forEach(([l,fn,n])=>{const x=document.createElement('button');x.textContent=l;if(row.length==1)x.classList.add('w');if(n)x.classList.add('n');
+ x.onclick=()=>{if(wait){wait=null;$('in').style.display='none'}me(l);setTimeout(fn,250)};$('kb').appendChild(x)}))}
+const SH=['Մագնիս 1','Գալա 1','Զանազան 30'];
+const shops=fn=>SH.map(s=>[s,()=>fn(s)]).concat([['Այլ խանութ',()=>fn('Այլ')]]);
+// настоящая камера: скрытое поле, открывается по кнопке
+const cam=document.createElement('input');cam.type='file';cam.accept='image/*';cam.setAttribute('capture','environment');cam.style.display='none';document.body.appendChild(cam);
+let camDone=null;
+cam.onchange=()=>{const f=cam.files[0];if(!f)return;const d=me('');const im=document.createElement('img');im.src=URL.createObjectURL(f);d.appendChild(im);cam.value='';const fn=camDone;camDone=null;
+ const t=new Date().toLocaleTimeString('hy-AM',{hour:'2-digit',minute:'2-digit'});
+ const fin=g=>{F++;bot(`✅ Ֆոտոն ընդունվեց՝ ${fn}\n🕒 ${t}\n${g}\nԴարակի ֆոտո՝ ${F} / 12 շաբաթում`)};
+ if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>fin(`📍 Տեղը՝ ${p.coords.latitude.toFixed(4)}, ${p.coords.longitude.toFixed(4)}`),()=>fin('📍 Տեղը՝ չհաջողվեց (դեմոյում՝ թույլտվություն չկա)'),{timeout:8000});else fin('📍 Տեղը՝ —')};
+function foto(){bot('📷 Ո՞ր խանութ։',shops(s=>{bot('Սեղմիր «📷 Նկարել» — կբացվի տեսախցիկը։ Նկարիր դարակը։',[['📷 Նկարել',()=>{camDone=s;cam.click()},1]])}))}
+const h=`👤 Սաքո · 14.12.2026\n\n`;
+kb([
+ [['📊 Իմ օրը',()=>bot(h+`📊 Իմ օրը\n• Վաճառք՝ 412 300 դրամ\n• Խանութ այսօր՝ 19 · շաբաթ՝ 19 / 108 ✅\n• Վերադարձ՝ 21 400 դրամ (5.2%) ✅\n• Հավաքած գումար՝ 384 000 դրամ\n• Ամսվա պլան՝ 96% ❌`)],['⭐ Միավորներ',()=>bot(h+'⭐ Միավորներ\n(ինչպես երեկ)\nԱՅՍՕՐ՝ +35 միավոր')]],
+ [['🔴 Կարմիր խանութներ',()=>bot(h+'🔴 Կարմիր խանութներ — 2 (նոր ապրանք միայն կանխիկով)\n• 1043 · Մագնիս 1\n   պարտք 186 400 · սահման 120 000 · ավել 66 400\n• 1187 · Գալա 1\n   պարտք 98 000 · սահման 80 000 · ավել 18 000\n\n🟡 Դեղին խանութներ — 3 (ուշադրություն, մոտ են սահմանին)\n• 1302 · Զանազան 30\n   պարտք 71 000 · սահման 80 000 · մնաց 9 000\n• 1415 · Մինի Մարկետ 4\n   պարտք 52 000 · սահման 60 000 · մնաց 8 000\n• 1520 · Լուսինե\n   պարտք 30 000 · 38 օր')],['🚪 Չմտած խանութներ',()=>bot(h+'🚪 15+ օր չես մտել — 1 խանութ (−5000)\n⛔ 2210 · Զանազան 30 — պարտք 24 000')]],
+ [['📅 Շաբաթ',()=>bot(h+'📅 Անցած շաբաթ\n(ինչպես երեկ)')],['💰 Աշխատավարձ',()=>bot(h+`💰 Աշխատավարձ\n(երեկվա հաշվարկը՝ ինչպես կար)\n\nՆՈՐ՝ շաբաթ 14–19.12\nՇաբաթական՝ 7 000 × 6 = 42 000\n💵 Փող՝ +3 840\n🏪 Խանութներ՝ 19 / 108\n📷 Ֆոտո՝ ${F} / 12\n🚗 Մեքենա՝ շաբաթ օրը ֆոտո\nԲոնուս մինչ այժմ՝ +4 040 դր`)]],
+ [['🧾 Կանխիկ',()=>bot('🧾 Կանխիկ\n(ինչպես երեկ՝ ձևաթուղթ)')],['✍️ Բացատրություն',()=>bot('✍️ Ի՞նչ ես ուզում գրել։',[
+   ['✍️ Բացատրություն',()=>ask('Գրիր բացատրությունը (օր.՝ ինչու չես մտել խանութ)։ Կգնա տնօրենին 👇',3,()=>bot('✅ Ուղարկվեց տնօրենին։'))],
+   ['🏪 Խանութի խնդիր',()=>bot('Ո՞ր խանութ։',shops(s=>ask('Գրիր՝ ի՞նչ է կատարվել։',15,()=>ask('Գրիր՝ ի՞նչ ես արդեն արել։',10,()=>bot(`✅ Ուղարկվեց Արշակին՝ ${s}\nՊատասխանը կգա այստեղ։`)))))],
+   ['❓ Հարց',()=>ask('Գրիր հարցը։',5,()=>bot('✅ Հարցը ուղարկվեց։ Պատասխանը կգա այստեղ։'))]])]],
+ [['📷 Ֆոտո',foto,1],['🚗 Մեքենա',()=>bot(h+'🚗 Մեքենա · 35 XX 123\n\n⛽ Դիզել՝ դեկտեմբեր (1–14)\n• Լցրած՝ 236 լ · 108 000 դր\n• Կմ՝ 1 970 → 12,0 լ / 100 կմ\n• 1 լ դիզելին՝ 21 800 դր վաճառք\n• Թիմի միջինը՝ 11,2 լ / 100 կմ\n\n🔧 ՏՍ՝ 6 օրից (15 օրը մեկ)\n📷 Շաբաթ օրը՝ մեքենայի ֆոտո',[['📷 Շաբաթվա ֆոտո',()=>{camDone='մեքենա';cam.click()},1],['🔧 ՏՍ / վերանորոգում',()=>ask('Գրիր՝ ինչ է արվել և գումարը։',5,()=>bot('✅ Գրանցվեց։ Կգնա տնօրենին և Արմանին։'))]]),1]]]);
+$('hd').innerHTML='🚚 Araratyan bot<small>Սաքո · վաճառող</small>';
+bot('👤 Սաքո\nԿոճակները՝ ինչպես երեկ։\nՆոր՝ 📷 Ֆոտո և 🚗 Մեքենա (դիզել)։\n✍️ Բացատրություն՝ նաև խնդիր և հարց։');
+</script></body></html>
