@@ -74,6 +74,7 @@ const ALL=[["Կաթի փոշի անյուղ", "կգ"], ["Կաթնային յու
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DT=KHAQ.dt;
 const BASE=P.map(p=>p[1].length),ABASE=ALL.length;
+if(KHAQ.view&&KHAQ.view.s==='nano_raw'){const W=KHAQ.view;KHAQ.ls.set('khaq_nano_raw_lists',{p:P.map((_,i)=>((W.x||{})[i]||[]).map(a=>Array.isArray(a)?[a[0]+(a[2]?' 🆕':''),a[1]]:ALL[a]).filter(Boolean)),all:[]});const d=JSON.parse(JSON.stringify(W.v||{}));if(W.m)d.m=W.m;if(W.c)d.c=W.c;KHAQ.ls.set('khaq_nano_raw_day_'+KHAQ.date,d)}
 {const ex=KHAQ.ls.get('khaq_nano_raw_lists',null);if(ex){(ex.all||[]).forEach(a=>{if(!ALL.some(b=>b[0]==a[0]))ALL.push(a)});(ex.p||[]).forEach((l,i)=>{if(P[i])l.forEach(a=>{if(!P[i][1].some(b=>b[0]==a[0]||b[0]==a[0]+' 🆕'))P[i][1].push(a)})})}}
 const rows=(v,i)=>P[i][1].map((r,j)=>'<label class="it"><span>'+esc(r[0])+'</span><input inputmode="decimal" data-i="'+i+'" data-j="'+j+'" value="'+esc((v[i]||{})[j]??'')+'" placeholder="0"><em>'+r[1]+'</em></label>').join('');
 const wire=(root,v,cb)=>root.querySelectorAll('input[data-i]').forEach(n=>n.oninput=()=>{(v[n.dataset.i]=v[n.dataset.i]||{})[n.dataset.j]=n.value;cb&&cb()});

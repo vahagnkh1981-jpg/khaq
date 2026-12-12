@@ -9,6 +9,10 @@ const pad=n=>String(n).padStart(2,'0');
 const t0=new Date(Date.now()-((new Date().getHours()<8)?8*3600e3:0));
 let iso=t0.getFullYear()+'-'+pad(t0.getMonth()+1)+'-'+pad(t0.getDate());
 if(/^\d{4}-\d{2}-\d{2}$/.test(qs.get('test')||''))iso=qs.get('test');
+/* 12.12: просмотр владельца — в адресе после # то, что работник отправил (JSON, base64url); дата берётся из отчёта */
+let VIEW=null;
+if(qs.get('ro')==='1'&&location.hash.length>1){try{const b=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');VIEW=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))))}catch(e){VIEW=null}}
+if(VIEW&&/^\d{4}-\d{2}-\d{2}$/.test(VIEW.d||''))iso=VIEW.d;
 const [Y,M,D]=iso.split('-');
 const K={date:iso,dt:D+'.'+M,tg:TG};
 const ls={get(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -35,7 +39,7 @@ K.send=function(obj){
  alert('Not sent! Open this screen from the button in the Telegram bot @khaq_production_bot.\nՉի ուղարկվել։ Բացեք Telegram-ի բոտի կոճակից։');return false;
 };
 /* 12.12: режим владельца «только просмотр» (?ro=1, кнопка из бота продаж): отправка выключена, сверху плашка */
-K.ro=qs.get('ro')==='1';
+K.ro=qs.get('ro')==='1';K.view=VIEW;
 if(K.ro){
  K.send=function(){alert('👁 Только просмотр — отправить нельзя.');return false};
  const bar=()=>{if(document.getElementById('ro_bar'))return;const b=document.createElement('div');b.id='ro_bar';b.textContent='👁 Только просмотр · отправить нельзя';b.style.cssText='position:sticky;top:0;z-index:9999;background:#fde68a;color:#222;text-align:center;font:600 14px sans-serif;padding:6px';document.body.prepend(b)};

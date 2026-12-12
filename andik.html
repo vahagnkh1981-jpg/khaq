@@ -78,6 +78,7 @@ const SEC=[["Production","Արտադրություն",PR],["Warehouse stock","Պ
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DT=KHAQ.dt;
 const PB=PR.map(G=>G[1].length),SB=ST.length,RB=SEC[2][2].length;
+if(KHAQ.view&&KHAQ.view.s==='andik'){const W=KHAQ.view,X=W.x||{},V0={},V1={},V2={};const sp=(s,f)=>String(s).split(';').map(r=>{const a=r.split(',');const o={};f.forEach((k,i)=>o[k]=a[i]||'');return o});Object.keys(W.p||{}).forEach(k=>V0[k]=sp(W.p[k],['d','q','kg']));Object.keys(W.w||{}).forEach(j=>V1[j]=sp(W.w[j],['d','q']));Object.keys(W.r||{}).forEach(j=>V2[j]=W.r[j]);KHAQ.ls.set('khaq_andik_lists',{pr:PR.map((_,g)=>((X.pr||{})[g]||[]).map(n=>['🆕',n,null])),st:(X.st||[]).map(n=>['🆕',n]),raw:(X.raw||[]).map(n=>['🆕',n])});KHAQ.ls.set('khaq_andik_day_'+KHAQ.date,{0:V0,1:V1,2:V2})}
 {const ex=KHAQ.ls.get('khaq_andik_lists',null);if(ex){(ex.pr||[]).forEach((l,g)=>{if(PR[g])l.forEach(a=>{if(!PR[g][1].some(b=>b[1]==a[1]))PR[g][1].push(a)})});(ex.st||[]).forEach(a=>{if(!ST.some(b=>b[1]==a[1]))ST.push(a)});(ex.raw||[]).forEach(a=>{if(!SEC[2][2].some(b=>b[1]==a[1]))SEC[2][2].push(a)})}}
 const MODE='tiles';const el=document.getElementById('ph');
 const V=KHAQ.ls.get('khaq_andik_day_'+KHAQ.date,{});
