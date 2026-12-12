@@ -34,5 +34,12 @@ K.send=function(obj){
  if(qs.get('test')){console.log('KHAQ send (test):',s);return true}
  alert('Not sent! Open this screen from the button in the Telegram bot @khaq_production_bot.\nՉի ուղարկվել։ Բացեք Telegram-ի բոտի կոճակից։');return false;
 };
+/* 12.12: режим владельца «только просмотр» (?ro=1, кнопка из бота продаж): отправка выключена, сверху плашка */
+K.ro=qs.get('ro')==='1';
+if(K.ro){
+ K.send=function(){alert('👁 Только просмотр — отправить нельзя.');return false};
+ const bar=()=>{if(document.getElementById('ro_bar'))return;const b=document.createElement('div');b.id='ro_bar';b.textContent='👁 Только просмотр · отправить нельзя';b.style.cssText='position:sticky;top:0;z-index:9999;background:#fde68a;color:#222;text-align:center;font:600 14px sans-serif;padding:6px';document.body.prepend(b)};
+ if(document.body)bar();else document.addEventListener('DOMContentLoaded',bar);
+}
 window.KHAQ=K;
 })();
