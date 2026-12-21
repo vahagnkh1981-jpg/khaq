@@ -127,7 +127,7 @@ function shell(el,st,bodyFn){
  el.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{st.g=+b.dataset.i;st.c=0;seg();el.querySelector('.w').value=st.w[st.g]||'';anv();draw()});
  el.querySelector('.w').oninput=e=>{st.w[st.g]=e.target.value;top();tot()};
  /* 21.12 владелец: анализ общего молока (յուղ %, ՍՈՄՈ %) — обязательно, вместе с общим весом */
- st.a=st.a||{0:{},1:{}};const anv=()=>{const a=st.a[st.g]=st.a[st.g]||{};el.querySelector('.ay').value=a.y||'';el.querySelector('.as').value=a.s||''};anv();
+ st.a=st.a||{0:{},1:{}};const anv=()=>{const a=st.a[st.g]=st.a[st.g]||{};el.querySelector('.ay').value=a.y||'';el.querySelector('.as').value=a.s||''};anv();el.querySelector('.w').value=st.w[st.g]||'';
  el.querySelector('.ay').oninput=e=>{(st.a[st.g]=st.a[st.g]||{}).y=e.target.value};el.querySelector('.as').oninput=e=>{(st.a[st.g]=st.a[st.g]||{}).s=e.target.value};
  const nedost=()=>{for(const g of [0,1]){const has=Object.values(st.v[g]).some(o=>num(o.k));if(!has)continue;const a=st.a[g]||{},miss=[];if(!num(st.w[g]))miss.push('կաթ, լ/կգ');if(!num(a.y))miss.push('յուղ %');if(!num(a.s))miss.push('սամո');if(miss.length)return[g,miss]}return null};
  el.querySelector('.bt').onclick=()=>{const nd=nedost(),h=el.querySelector('.anh');if(nd){st.g=nd[0];seg();el.querySelector('.w').value=st.w[st.g]||'';anv();draw();h.textContent='⚠️ '+G[nd[0]][0]+'․ գրեք Ընդհանուր կաթի '+nd[1].join(', ');h.hidden=false;return}h.hidden=true;KHAQ.save();milkSum(el,st,bodyFn)};

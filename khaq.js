@@ -11,7 +11,9 @@ let iso=t0.getFullYear()+'-'+pad(t0.getMonth()+1)+'-'+pad(t0.getDate());
 if(/^\d{4}-\d{2}-\d{2}$/.test(qs.get('test')||''))iso=qs.get('test');
 /* 12.12: просмотр владельца — в адресе после # то, что работник отправил (JSON, base64url); дата берётся из отчёта */
 let VIEW=null;
-if(qs.get('ro')==='1'&&location.hash.length>1){try{const b=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');VIEW=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))))}catch(e){VIEW=null}}
+/* 21.12: данные и в ?v= (Telegram дописывает в # свои tgWebApp… и затирал их), # — для старых ссылок */
+const RAW=(()=>{if(qs.get('v'))return qs.get('v');const h=location.hash.slice(1);if(!h||h.startsWith('tgWebApp'))return'';return h.split('&tgWebApp')[0].split('#')[0]})();
+if(qs.get('ro')==='1'&&RAW){try{let b=RAW.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';VIEW=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))))}catch(e){VIEW=null}}
 if(VIEW&&/^\d{4}-\d{2}-\d{2}$/.test(VIEW.d||''))iso=VIEW.d;
 const [Y,M,D]=iso.split('-');
 const K={date:iso,dt:D+'.'+M,tg:TG};
