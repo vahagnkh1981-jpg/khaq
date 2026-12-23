@@ -44,7 +44,7 @@ K.send=function(obj){
 K.ro=qs.get('ro')==='1';K.view=VIEW;
 if(K.ro){
  K.send=function(){alert('👁 Только просмотр — отправить нельзя.');return false};
- const bar=()=>{if(document.getElementById('ro_bar'))return;const b=document.createElement('div');b.id='ro_bar';b.textContent='👁 Только просмотр · отправить нельзя';b.style.cssText='position:sticky;top:0;z-index:9999;background:#fde68a;color:#222;text-align:center;font:600 14px sans-serif;padding:6px';document.body.prepend(b)};
+ const bar=()=>{if(document.getElementById('ro_bar'))return;const b=document.createElement('div');b.id='ro_bar';b.textContent='👁 Только просмотр · отправить нельзя';b.style.cssText='position:sticky;top:0;z-index:9999;background:#fde68a;color:#222;text-align:center;font:600 14px sans-serif;padding:6px';document.body.prepend(b);const st=document.createElement('style');st.textContent='.phone{height:calc(100vh - 30px)!important;height:calc(100dvh - 30px)!important}';document.head.appendChild(st)};
  if(document.body)bar();else document.addEventListener('DOMContentLoaded',bar);
 }
 window.KHAQ=K;
