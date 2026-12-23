@@ -37,6 +37,7 @@ tr.d td{background:#fff4e0}
 tr.sum td{background:#f6f8fb;font-weight:700}
 .v{width:100%;height:38px;border:0;border-radius:8px;background:#e8f4ec;font-size:15px;font-weight:600;color:#2f6b3e;font-variant-numeric:tabular-nums}
 .v.net{background:#f1f4f8;color:#1b1f24;font-weight:500;padding:0}
+.v.pr{background:#eaf2fb;color:#1b4f86;line-height:1.1}.v.pr small{display:block;font-size:11px;font-weight:600}.v.pr.bol{background:#2f7d46;color:#fff}.v.pr.men{background:#c23b2e;color:#fff}
 .v.my{background:#eaf2fb;color:#1b4f86}
 .v.net.ch,.v.ch{background:#fff;border:1.5px solid #e0a050;color:#9a4b00}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:10px;background:rgba(223,230,238,.96);z-index:4}
@@ -66,7 +67,7 @@ const TG=window.Telegram&&window.Telegram.WebApp;if(TG){try{TG.ready();TG.expand
 const L=RU?{zakaz:'Мой заказ',zavod:'Склад производства',sklad:'Склад Ереван',otpr:'Отправка в Ереван',pz:'Приём из Еревана',vyd:'Приём и выдача',nazad:'Отправить в деревню',
  pick_otpr:'Нажмите на вэнселлера, чей груз грузите Корюну.',pick_vyd:'Нажмите на вэнселлера, который грузится.',pick_pz:'Что Корюн привёз из Еревана. Нажмите на рейс.',
  same:'Совпадает: ничего не делайте. Не совпадает: нажмите на цифру.',mine:'Нажмите на любую цифру, чтобы изменить. Поправки до 13:00.',put:'Нажмите на цифру и напишите, сколько отправляете.',
- tov:'Товар',zak:'Заказ',uje:'Уже уехало',otp:'Грузим',proi:'Отпра-вили',pri:'Пришло',vch:'Со вчера',vv:'Вернули вчера',rea:'Взял',go_:'Отправ-ляем',my:'Мой заказ',it:'Итог',
+ tov:'Товар',zak:'Заказ',uje:'Уже уехало',otp:'Грузим',ver:'✓ Всё верно, подтвердить',verno:'Подтвердить с правками',vsego:'Общий товар',per:'Отдать другому вэнселлеру',chtood:'Что и сколько отдаёт?',est:'осталось',vse_:'Всё',komu:'Кому отдаёт?',peredal:'Передаёт',poluchil:'Получает от',vost:'осталось со вчера',snach:'Не сходится? Нажмите на цифру «Пришло».',vse_v:'Все вэнселлеры',netost:'Остаток со вчера в программу не внесён.',poz:'наименований',proi:'Отпра-вили',pri:'Пришло',vch:'Со вчера',vv:'Вернули вчера',rea:'Взял',go_:'Отправ-ляем',my:'Мой заказ',it:'Итог',
  ok:'Подтвердить',back:'Назад',yes:'Да',cancel:'Отмена',done:'Готово',send:'Отправить',undo:'Вернуть',add:'+ Товар',choose:'Выберите товар',
  truck:'Машина Корюна, рейс',empty:'Пока пусто',go:'Корюн выехал',loaded:'в машине',wait:'ждёт',sent:'готово',nozak:'нет заказа',given:'выдано',notyet:'завод не отправил',trip:'Рейс',
  allok:'Всё совпадает.',q:'Подтвердить',was:'было',why:'Почему меньше?',z:'Нет на заводе',n:'Следующим рейсом',m:'Не влезло',needwhy:'Укажите причину, почему меньше',
@@ -74,7 +75,7 @@ const L=RU?{zakaz:'Мой заказ',zavod:'Склад производства
 :{zakaz:'Իմ պատվերը',zavod:'Արտադրամասի պահեստ',sklad:'Երևանի պահեստ',otpr:'Առաքում Երևան',pz:'Ընդունում Երևանից',vyd:'Ընդունում և տրամադրում',nazad:'Ուղարկել գյուղ',
  pick_otpr:'Սեղմիր առաքիչի անունը, ում ապրանքը բարձում ես Կորյունին։',pick_vyd:'Սեղմիր առաքիչի անունը, ով բարձում է։',pick_pz:'Ինչ է Կորյունը բերել Երևանից։ Սեղմիր ռեյսը։',
  same:'Համընկնում է՝ ոչինչ մի արա։ Չի համընկնում՝ սեղմիր թվի վրա։',mine:'Սեղմիր ցանկացած թվի վրա՝ փոխելու համար։ Փոփոխություններ՝ մինչև 13:00։',put:'Սեղմիր թվի վրա և գրիր՝ ինչքան ես ուղարկում։',
- tov:'Ապրանք',zak:'Պատվեր',uje:'Արդեն գնաց',otp:'Բարձում ենք',proi:'Ուղար-կել են',pri:'Եկել է',vch:'Երեկ-վանից',vv:'Երեկ վերադարձ',rea:'Վերցրեց',go_:'Ուղար-կում ենք',my:'Իմ պատվերը',it:'Ընդա-մենը',
+ tov:'Ապրանք',zak:'Պատվեր',uje:'Արդեն գնաց',otp:'Բարձում ենք',ver:'✓ Ամեն ինչ ճիշտ է, հաստատել',verno:'Հաստատել փոփոխություններով',vsego:'Ընդհանուր ապրանք',per:'Տալ ուրիշ առաքիչի',chtood:'Ի՞նչ է տալիս և ինչքա՞ն',est:'մնացել է',vse_:'Լրիվ',komu:'Ո՞ւմ է տալիս',peredal:'Փոխանցում է',poluchil:'Ստանում է',vost:'մնացել է երեկվանից',snach:'Չի համընկնո՞ւմ։ Սեղմիր «Եկել է» թվի վրա։',vse_v:'Բոլոր առաքիչները',netost:'Երեկվա մնացորդը ծրագրում գրված չէ։',poz:'անուն ապրանք',proi:'Ուղար-կել են',pri:'Եկել է',vch:'Երեկ-վանից',vv:'Երեկ վերադարձ',rea:'Վերցրեց',go_:'Ուղար-կում ենք',my:'Իմ պատվերը',it:'Ընդա-մենը',
  ok:'Հաստատել',back:'Հետ',yes:'Այո',cancel:'Չեղարկել',done:'Պատրաստ է',send:'Ուղարկել',undo:'Վերադարձնել',add:'+ Ապրանք',choose:'Ընտրիր ապրանքը',
  truck:'Կորյունի մեքենա, ռեյս',empty:'Դեռ դատարկ է',go:'Կորյունը գնաց',loaded:'մեքենայում',wait:'սպասում է',sent:'պատրաստ է',nozak:'պատվեր չկա',given:'տրված է',notyet:'դեռ չի ուղարկվել',trip:'Ռեյս',
  allok:'Ամեն ինչ համընկնում է։',q:'Հաստատե՞լ',was:'եղել է',why:'Ինչո՞ւ է քիչ',z:'Արտադրամասում չկա',n:'Հաջորդ ռեյսով',m:'Չտեղավորվեց',needwhy:'Նշիր՝ ինչու է քիչ',
@@ -102,13 +103,13 @@ try{const [d,r,k,...a]=(Q.get('v')||'').split('~');const K=kod(k);if(/^\d{4}-\d{
  if(ROL==='sklad'){const K2=kod(p[1]);DD.nazad={r:+p[0]||1,K:K2,A:[{k:'_',n:'',c:[cif(p[2],K2)]}]}}
  if(ROL==='zavod'){const K2=kod(p[1]);DD.pz={r:0,K:K2,A:p.slice(2).map(x=>{const [n,q]=x.split(':');return{k:n,n:L.trip+' '+n,c:[cif(q,K2)]}}).concat({k:String(+p[0]||1),n:L.netsp,nov:1,c:[K2.map(()=>0)]})}}}}catch(e){}
 let D=null,S=null,LS='';
-function vkl(e){E=e;D=DD[e]||null;S={sel:e==='zakaz'||GRUZ()?0:null,f:{},w:{},car:[],gr:PL.map((x,i)=>i).filter(i=>i===0||PL[i]),raz:0,step:'edit'};if(!D)return;
+function vkl(e){E=e;D=DD[e]||null;S={sel:e==='zakaz'||GRUZ()?0:null,f:{},w:{},per:[],ok:{},car:[],gr:PL.map((x,i)=>i).filter(i=>i===0||PL[i]),raz:0,step:'edit'};if(!D)return;
  if(GRUZ())Object.keys(SYR).concat(Object.keys(window.TOVARY||{})).forEach(novyj);
  LS='sklad2_'+e+'_'+den+'_'+D.r+(e==='zakaz'?'_'+D.A[0].k:'');
  try{const o=JSON.parse(localStorage.getItem(LS));if(o)S={...S,...o,step:'edit'}}catch(x){}
  if(S.sel!==null&&!D.A[S.sel])S.sel=null;
  Object.values(S.f).forEach(o=>Object.keys(o).forEach(novyj))}
-const save=()=>{try{localStorage.setItem(LS,JSON.stringify({f:S.f,w:S.w,car:S.car,sel:S.sel}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify({f:S.f,w:S.w,per:S.per,ok:S.ok,car:S.car,sel:S.sel}))}catch(e){}};
 function novyj(k){let j=D.K.indexOf(k);if(j<0){j=D.K.push(k)-1;D.A.forEach(a=>a.c.forEach(c=>c.push(0)))}return j}
 $('#t1').textContent=L[ROL]+(ROL==='zakaz'&&DD.zakaz?' · '+DD.zakaz.A[0].n:'');$('#t2').textContent=(den?den.split('-').reverse().join('.'):'')+(RO?' · 👁 '+L.ro:'');
 /* i — номер колонки, которую меняют; кроме заказа вэнселлера она одна (0). base — цифра по умолчанию */
@@ -118,7 +119,11 @@ const kl=(a,i=0)=>i?a.k+'|'+i:a.k;
 const fact=(a,j,i=0)=>{const x=(S.f[kl(a,i)]||{})[D.K[j]];return x===undefined?base(a,j,i):x};
 /* какие сети есть у этого вэнселлера (?n=13); сеть с цифрой видна всегда, без n — все три */
 const KOL=()=>E==='zakaz'?[0,1,2,3].filter(i=>!i||!Q.has('n')||Q.get('n').includes(i)||D.A.some(x=>est(x.c[i]))):[0];
-const vse=a=>D.K.map((_,j)=>j).filter(j=>a.c.some(c=>c[j])||KOL().some(i=>fact(a,j,i)||(S.f[kl(a,i)]||{})[D.K[j]]!==undefined));
+/* выдача: общий товар = прислал завод ± правка + остаток со вчера (с учётом передач другим вэнселлерам) */
+const UNI=Date.now().toString(36);/* номер открытия экрана: повтор той же отправки бот не прибавит дважды */
+const vch=(a,j)=>R(a.c[2][j]+S.per.reduce((s,p)=>s+(p[2]!==D.K[j]?0:p[1]===a.k?p[3]:p[0]===a.k?-p[3]:0),0)),itog=(a,j)=>R(fact(a,j)+vch(a,j)),imk=k=>(D.A.find(x=>x.k===k)||{n:k}).n,
+ ZN=x=>x?(x>0?'+':'−')+F(Math.abs(x)):'·',metka=i=>i?SETI[i]:'',FI=x=>F0(x);
+const vse=a=>D.K.map((_,j)=>j).filter(j=>a.c.some(c=>c[j])||KOL().some(i=>fact(a,j,i)||(S.f[kl(a,i)]||{})[D.K[j]]!==undefined)||E==='vyd'&&vch(a,j));
 const diffs=a=>vse(a).flatMap(j=>KOL().filter(i=>fact(a,j,i)!==base(a,j,i)).map(i=>[j,i]));
 const med=j=>{const x=D.A.map(a=>a.c[0][j]).filter(Boolean).sort((p,q)=>p-q);return x.length>1?x[x.length>>1]:300};
 const mnogo=(a,j,i=0)=>{const f=fact(a,j,i);if(syr(D.K[j]))return f>=(T(D.K[j])[1]==='կգ'?5000:50000);const b=Math.max(base(a,j,i),E==='zakaz'?a.c[i][j]:a.c[0][j]);return f>=500&&f>5*Math.max(1,med(j))||(b>0&&f>3*b&&f-b>20)};
@@ -129,7 +134,7 @@ function send(o){o={s:'sklad',e:E,d:den,...o};const s=JSON.stringify(o);window._
  if(Q.get('test'))return true;alert(L.notsent);return false}
 const vsyo=(a,i=0)=>{const o={};D.K.forEach((k,j)=>{const x=fact(a,j,i);if(x)o[k]=x});return o};
 const prich=a=>{const o={};vse(a).forEach(j=>{const w=(S.w[a.k]||{})[D.K[j]];if(fact(a,j)<base(a,j)&&w)o[D.K[j]]=w});return o};
-const otvet=a=>{if(E!=='zakaz')return E==='nazad'?{r:D.r,f:vsyo(a)}:E==='pz'?{r:+a.k,f:vsyo(a)}:{a:a.k,f:vsyo(a)};
+const otvet=a=>{if(E!=='zakaz')return E==='nazad'?{r:D.r,f:vsyo(a)}:E==='pz'?{r:+a.k,f:vsyo(a)}:{a:a.k,f:vsyo(a),per:S.per.filter(p=>p[0]===a.k).map(p=>p.slice(1)),u:UNI};
  const z={};diffs(a).forEach(([j,i])=>{(z[i]=z[i]||{})[D.K[j]]=[base(a,j,i),fact(a,j,i)]});return{a:a.k,z}};
 /* ---- таблица ---- */
 function syrye(a,ov){/* сырьё: весь список по группам; строки с цифрой видны и в закрытой группе */
@@ -138,7 +143,25 @@ function syrye(a,ov){/* сырьё: весь список по группам; �
   const vid=J.filter(j=>est_(j)||op&&!dr);h+=`<tr class="gr" data-g="${g}"><td colspan="${pz?3:2}">${!dr?(op?'▾ ':'▸ '):''}${esc(n)}</td></tr>`;
   vid.forEach(j=>{const t=T(D.K[j]),f=fact(a,j),ch=pz&&f!==base(a,j)||mnogo(a,j);h+=`<tr class="${pz&&f!==base(a,j)?'d':''}"><td class="n">${esc(t[0])} <small>${ov&&D.K[j][0]!=='='?D.K[j]+' · ':''}${esc(ed(t[1]))}</small></td>${pz?`<td class="g">${F(base(a,j))}</td>`:''}<td><button class="v${ch?' ch':''}" data-j="${j}" data-i="0">${F0(f)}</button></td></tr>`})});
  return h+`</table><div style="padding:10px"><button class="add" id="dr">${L.dr}</button></div></div>`}
-function tabl(a){const Z=E==='zakaz',kn=(j,i=0)=>{const f=fact(a,j,i),ch=f!==base(a,j,i)||mnogo(a,j,i);return `<td><button class="v${Z?(i?' net':' my'):''}${ch?' ch':''}" data-j="${j}" data-i="${i}">${Z&&i?F(f):F0(f)}</button></td>`};
+/* где пришло не столько, сколько отправили: [товар, разница] */
+const PR=a=>vse(a).map(j=>[j,R(fact(a,j)-otpr(a,j))]).filter(x=>x[1]);
+const otpr=(a,j)=>est(a.c[1])?a.c[1][j]:a.c[0][j];
+function vydacha(a){const w=[54,60,54,56];
+ let h=`<div class="tw"><div class="cap"><div class="h">${esc(a.n)}</div><div class="muted">${L.snach}${est(a.c[2])||D.K.some((_,j)=>vch(a,j))?'':'<br><span class="warn">'+L.netost+'</span>'}</div>${D.K.some((_,j)=>vch(a,j)>0)?`<button class="btn" id="otd" style="width:100%;margin-top:6px;background:#eaf2fb;color:#1b4f86;font-weight:600">⇄ ${L.per}</button>`:''}</div><table><colgroup><col>${w.map(x=>`<col style="width:${x}px">`).join('')}</colgroup><tr><th class="n">${L.tov}</th><th>${br(est(a.c[1])?L.proi:L.zak)}</th><th>${br(L.pri)}</th><th>${br(L.vch)}</th><th>${br(L.vsego)}</th></tr>`;
+ vse(a).filter(j=>!syr(D.K[j])).forEach(j=>{const t=T(D.K[j]),v=vch(a,j),sq=R(v-a.c[2][j]),o=otpr(a,j),p=R(fact(a,j)-o),mz=a.c[0][j]!==o;
+  h+=`<tr><td class="n">${esc(t[0])}${t[1]&&t[1]!=='հատ'?` <small>${esc(t[1])}</small>`:''}${mz?`<br><small>${L.zak} ${F0(a.c[0][j])}</small>`:''}</td><td class="g" style="font-size:15px">${F0(o)}</td><td><button class="v pr${p>0?' bol':p<0?' men':''}" data-j="${j}" data-i="0">${F0(fact(a,j))}${p?`<small>${ZN(p)}</small>`:''}</button></td><td>${v?`<button class="v net" data-p="${j}">${F(v)}${sq?`<small style="display:block;font-size:11px">⇄ ${ZN(sq)}</small>`:''}</button>`:'<span class="muted">'+(sq?'0':'·')+'</span>'}</td><td class="b">${F0(itog(a,j))}</td></tr>`});
+ const P=S.per.filter(p=>p[0]===a.k||p[1]===a.k);
+ return h+`</table>${P.length?`<div style="padding:10px 12px 0;display:grid;gap:6px">${P.map(p=>`<div class="muted" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>⇄ ${p[0]===a.k?L.peredal+' → '+esc(imk(p[1])):L.poluchil+' ← '+esc(imk(p[0]))}: ${esc(T(p[2])[0])} <b>${F(p[3])}</b></span>${p[0]===a.k?`<button class="btn" data-x="${S.per.indexOf(p)}" aria-label="${L.cancel}" style="background:#f1f4f8;width:44px;min-height:40px">✕</button>`:''}</div>`).join('')}</div>`:''}<div style="padding:10px"><button class="add" id="add">${L.add}</button></div></div>`}
+/* остаток другому: сначала кому, потом список товаров с количеством, одно «Готово» на всё */
+function komuOtdat(a){const [s,cl]=okno(`<div class="h">⇄ ${esc(a.n)}: ${L.komu}</div><div class="grid3">${D.A.filter(x=>x!==a).map(x=>`<button class="nb" style="background:#f1f4f8" data-k="${esc(x.k)}">${esc(x.n)}</button>`).join('')}</div><button class="btn" id="cx" style="background:#f1f4f8">${L.cancel}</button>`);
+ $('#cx',s).onclick=cl;$$('[data-k]',s).forEach(b=>b.onclick=()=>{cl();chtoOtdat(a,b.dataset.k)})}
+function chtoOtdat(a,kto){const J=D.K.map((_,j)=>j).filter(j=>vch(a,j)>0),v={},kn='width:40px;height:44px;border:0;border-radius:10px;background:#e4eaf1;font-size:20px;padding:0;text-align:center';
+ const [s,cl]=okno(`<div class="h">⇄ ${esc(a.n)} → ${esc(imk(kto))}</div><div class="muted">${L.chtood}</div><div class="plist">${J.map(j=>`<div data-r="${j}" style="display:grid;grid-template-columns:minmax(0,1fr) 40px 54px 40px 50px;gap:4px;align-items:center;background:#f6f8fb;border-radius:10px;padding:6px 6px 6px 10px"><span style="font-size:13px;line-height:1.25">${esc(T(D.K[j])[0])}<br><small class="muted">${L.est} ${F(vch(a,j))}</small></span><button data-d="-1" style="${kn}">−</button><input inputmode="decimal" value="0" style="width:54px;height:44px;text-align:center;font:inherit;font-size:16px;font-weight:700;border:1.5px solid #9fb3c8;border-radius:10px;padding:0"><button data-d="1" style="${kn}">+</button><button data-all style="${kn};width:50px;font-size:13px;background:#eaf2fb;color:#1b4f86;font-weight:600">${L.vse_}</button></div>`).join('')}</div><div class="row2"><button class="btn" id="cx" style="background:#f1f4f8">${L.back}</button><button class="btn ok" id="okk" disabled>${L.done}</button></div>`);
+ $$('[data-r]',s).forEach(r=>{const j=+r.dataset.r,max=vch(a,j),sht=T(D.K[j])[1]==='հատ'||!T(D.K[j])[1],inp=$('input',r),set=(x,q)=>{v[j]=Math.min(max,Math.max(0,sht?Math.round(x):R(x)));if(!q)inp.value=String(v[j]).replace('.',',');r.style.background=v[j]?'#fff4e0':'#f6f8fb';$('#okk',s).disabled=!Object.values(v).some(Boolean)};
+  $$('[data-d]',r).forEach(b=>b.onclick=()=>set((v[j]||0)+ +b.dataset.d));$('[data-all]',r).onclick=()=>set(max);inp.onfocus=()=>inp.select();inp.oninput=()=>set(num(inp.value),1);inp.onblur=()=>set(v[j]||0)});
+ $('#cx',s).onclick=()=>{cl();komuOtdat(a)};
+ $('#okk',s).onclick=()=>{J.forEach(j=>{if(!v[j])return;const k=D.K[j],p=S.per.find(p=>p[0]===a.k&&p[1]===kto&&p[2]===k);if(p)p[3]=R(p[3]+v[j]);else S.per.push([a.k,kto,k,v[j]])});cl();const y=scrollY;render();scrollTo(0,y)}}
+function tabl(a){if(E==='vyd')return vydacha(a);const Z=E==='zakaz',kn=(j,i=0)=>{const f=fact(a,j,i),ch=f!==base(a,j,i)||mnogo(a,j,i);return `<td><button class="v${Z?(i?' net':' my'):''}${ch?' ch':''}" data-j="${j}" data-i="${i}">${Z&&i?F(f):F0(f)}</button></td>`};
  const any=i=>D.A.some(x=>est(x.c[i]));
  const cols=Z?[]:E==='otpr'?[[L.zak,0]].concat(any(1)?[[L.uje,1]]:[]):E==='vyd'?[[L.zak,0],[L.proi,1]].concat(any(2)?[[L.vch,2]]:[]):E==='nazad'?[[L.vv,0]]:a.nov?[]:[[L.proi,0]];
  const last={otpr:L.otp,vyd:L.rea,nazad:L.go_,pz:L.pri}[E],J=(GRUZ()?D.K.map((_,j)=>j):vse(a)).filter(j=>!syr(D.K[j])).sort((x,y)=>GRUZ()?(D.K[x]<D.K[y]?-1:1):0);
@@ -157,21 +180,24 @@ function render(){const ob=$('.bar');if(ob)ob.remove();const tb=$('.hdr .tabs');
  if(E==='otpr'){const who=D.A.filter(x=>S.car.includes(x.k)).map(x=>esc(x.n));
   h+=`<div class="card" style="border:2px solid #3f7d4e"><div class="h">🚚 ${L.truck} ${D.r}</div><div class="muted">${who.length?who.join(', '):L.empty}</div><button class="btn ok" id="go" ${who.length?'':'disabled'}>${L.go}</button></div>`}
  if(E==='nazad')h+=`<div class="card"><div class="h">🚚 ${L.truck} ${D.r} · ${RU?'Ереван → деревня':'Երևան → գյուղ'}</div></div>`;
- if(L['pick_'+E]&&!(E==='pz'&&D.A.length<2))h+=`<div class="muted" style="padding:0 4px">${L['pick_'+E]}</div><div class="grid3">`+D.A.map((x,i)=>{const s=stat(x);return `<button class="nb${S.sel===i?' on':''}" data-s="${i}">${esc(x.n)}<span class="${s[0]}">${s[1]}</span></button>`}).join('')+'</div>';
+ if(E==='vyd'&&a)h+=`<button class="btn" id="nazv" style="text-align:left;color:#1b4f86">‹ ${L.vse_v}</button>`;
+ else if(L['pick_'+E]&&!(E==='pz'&&D.A.length<2))h+=`<div class="muted" style="padding:0 4px">${L['pick_'+E]}</div><div class="grid3">`+D.A.map((x,i)=>{const s=stat(x);return `<button class="nb${S.sel===i?' on':''}" data-s="${i}">${esc(x.n)}<span class="${s[0]}">${s[1]}</span></button>`}).join('')+'</div>';
  if(a){const inCar=S.car.includes(a.k),ds=diffs(a),chto=vse(a).some(j=>fact(a,j)||base(a,j));
-  if(S.step==='confirm'){h+=`<div class="card"><div class="h">${E==='nazad'?L.go+'?':L.q+(a.n?' · '+esc(a.n):'')}</div>${ds.length?ds.map(([j,i])=>{const w=(S.w[a.k]||{})[D.K[j]];return `<div class="muted warn">${i?SETI[i]+' · ':''}${esc(T(D.K[j])[0])}: ${E==='nazad'||a.nov?'':F0(base(a,j,i))+' → '}${F0(fact(a,j,i))}${w&&fact(a,j)<base(a,j)?' · '+L[w]:''}</div>`}).join(''):`<div class="muted">${L.allok}</div>`}${ds.filter(([j,i])=>mnogo(a,j,i)).map(([j,i])=>`<div class="warn h">⚠ ${esc(T(D.K[j])[0])}: ${F(fact(a,j,i))}. ${L.big}</div>`).join('')}</div>`;
+  if(S.step==='confirm'){h+=`<div class="card"><div class="h">${E==='nazad'?L.go+'?':L.q+(a.n?' · '+esc(a.n):'')}</div>${E==='vyd'?PR(a).map(([j,q])=>`<div style="font-size:14px;font-weight:600;color:${q>0?'#2f7d46':'#c23b2e'}">${esc(T(D.K[j])[0])}: ${F0(otpr(a,j))} → ${F0(fact(a,j))} (${ZN(q)})</div>`).join('')||`<div class="muted">${L.allok}</div>`:ds.length?ds.map(([j,i])=>{const w=(S.w[a.k]||{})[D.K[j]];return `<div class="muted warn">${metka(i)?metka(i)+' · ':''}${esc(T(D.K[j])[0])}: ${E==='nazad'||a.nov||E==='vyd'&&i?'':F0(base(a,j,i))+' → '}${FI(fact(a,j,i),i)}${w&&fact(a,j)<base(a,j)?' · '+L[w]:''}</div>`}).join(''):`<div class="muted">${L.allok}</div>`}${E==='vyd'?S.per.filter(p=>p[0]===a.k).map(p=>`<div class="muted warn">⇄ ${esc(imk(p[1]))}: ${esc(T(p[2])[0])} ${F(p[3])}</div>`).join('')+`<div class="h">${L.vsego}: ${vse(a).filter(j=>itog(a,j)).length} ${L.poz} → ${RU?'Бернагир':'Բեռնագիր'}</div>`:''}${ds.filter(([j,i])=>mnogo(a,j,i)).map(([j,i])=>`<div class="warn h">⚠ ${esc(T(D.K[j])[0])}: ${F(fact(a,j,i))}. ${L.big}</div>`).join('')}</div>`;
    b=`<div class="row2"><button class="btn" id="back">${L.back}</button><button class="btn ok" id="yes">${L.yes}</button></div>`}
   else{if(GRUZ()){const n=[0,0,0];D.K.forEach((k,j)=>{if(fact(a,j)||base(a,j)&&E==='pz')n[!syr(k)?2:PL[gr(k)]?1:0]++});h+=`<div class="tabs raz">${[L.syr,L.plast,L.tvr].map((x,i)=>`<button data-r="${i}" class="${S.raz===i?'on':''}">${esc(x)}${n[i]?' · '+n[i]:''}</button>`).join('')}</div>`}
    h+=GRUZ()&&S.raz<2?syrye(a,S.raz===1):tabl(a);
    if(E==='zakaz')b=RO?'':`<div class="row2"><button class="btn" id="undo" ${ds.length?'':'disabled'}>${L.undo}</button><button class="btn pri" id="conf" ${ds.length?'':'disabled'}>${L.send}</button></div>`;
    else if(inCar)b=`<button class="btn" id="out">${L.out}: ${esc(a.n)}</button>`;
    else if(E==='nazad')b=`<button class="btn ok" id="conf" ${ds.length?'':'disabled'}>${L.go}</button>`;
-   else if(chto)b=`<button class="btn ok" id="conf">${L.ok}</button>`}}
+   else if(chto)b=`<button class="btn ok" id="conf">${E!=='vyd'?L.ok:PR(a).length||S.per.some(p=>p[0]===a.k)?L.verno:L.ver}</button>`}}
  root.innerHTML=h;
  if(b){const x=document.createElement('div');x.className='bar';x.innerHTML=`<div>${b}</div>`;document.body.appendChild(x)}
  const on=(id,f)=>{const x=$('#'+id);if(x)x.addEventListener('click',f)},mozhno=a&&!S.car.includes(a.k)&&!RO;
  $$('[data-s]').forEach(x=>x.addEventListener('click',()=>{S.sel=+x.dataset.s;S.step='edit';render()}));
- $$('.v').forEach(x=>x.addEventListener('click',()=>{if(mozhno)list(+x.dataset.j,+x.dataset.i)}));
+ $$('[data-p]').forEach(x=>x.addEventListener('click',()=>{if(mozhno)komuOtdat(a)}));$$('[data-x]').forEach(x=>x.addEventListener('click',()=>{S.per.splice(+x.dataset.x,1);const y=scrollY;render();scrollTo(0,y)}));
+ on('nazv',()=>{S.sel=null;S.step='edit';render();scrollTo(0,0)});on('otd',()=>{if(mozhno)komuOtdat(a)});
+ $$('.v[data-i]').forEach(x=>x.addEventListener('click',()=>{if(mozhno)list(+x.dataset.j,+x.dataset.i)}));
  $$('[data-g]').forEach(x=>x.addEventListener('click',()=>{const g=+x.dataset.g;S.gr=S.gr.includes(g)?S.gr.filter(y=>y!==g):S.gr.concat(g);const y=scrollY;render();scrollTo(0,y)}));
  $$('[data-r]').forEach(x=>x.addEventListener('click',()=>{S.raz=+x.dataset.r;render()}));
  on('dr',()=>{if(mozhno)drugoe()});
@@ -179,7 +205,7 @@ function render(){const ob=$('.bar');if(ob)ob.remove();const tb=$('.hdr .tabs');
  on('undo',()=>{S.f={};render()});on('back',()=>{S.step='edit';render()});on('conf',()=>{S.step='confirm';render();scrollTo(0,0)});
  on('out',()=>{S.car=S.car.filter(k=>k!==a.k);render()});
  on('yes',()=>{if(E==='otpr'){S.car.push(a.k);S.step='edit';S.sel=null;render();scrollTo(0,0);return}
-  if(send(otvet(a))){S.step='edit';render()}});
+  if(send(otvet(a))){if(E==='vyd'){S.per=S.per.filter(p=>p[0]!==a.k);delete S.f[kl(a)];S.sel=null}S.step='edit';render()}});
  on('go',()=>{const g={},w={};D.A.filter(x=>S.car.includes(x.k)).forEach(x=>{g[x.k]=vsyo(x);const p=prich(x);if(Object.keys(p).length)w[x.k]=p});if(vtoroe())send({r:D.r,g,w})});
 }
 let _go=0;function vtoroe(){/* защита от случайного нажатия: второе нажатие в течение 4 с */const x=$('#go');if(Date.now()-_go<4000)return true;_go=Date.now();x.textContent=L.go+'?';setTimeout(()=>{if($('#go'))$('#go').textContent=L.go},4000);return false}
@@ -189,8 +215,13 @@ function dobavit(a){const est_=new Set(vse(a).map(j=>D.K[j])),net=Object.keys(wi
  $('#cx',s).onclick=cl;$$('[data-k]',s).forEach(b=>b.onclick=()=>{cl();list(novyj(b.dataset.k),0)})}
 function drugoe(){const [s,cl]=okno(`<div class="h">${L.napishi}</div><input class="txt" maxlength="40"><div class="row2"><button class="btn" id="cx" style="background:#f1f4f8">${L.cancel}</button><button class="btn ok" id="okk">${L.done}</button></div>`),x=$('input',s);x.focus();
  $('#cx',s).onclick=cl;$('#okk',s).onclick=()=>{const n=x.value.replace(/[.~:!|]/g,' ').replace(/\s+/g,' ').trim();if(!n){x.focus();return}cl();list(novyj((S.raz===1?'=@':'=')+n),0)}}
-function list(j,i){const a=D.A[S.sel],k=D.K[j],t=T(k),pr=E==='otpr',b0=base(a,j,i);let v=fact(a,j,i),w=(S.w[a.k]||{})[k]||'';const sy=syr(k)&&k[0]!=='=',st=t[1]==='կգ'&&!sy||t[1]==='լ'?.5:1,CH=!sy?[-10,-5,5,10]:t[1]==='կգ'?[-25,5,25,100]:[-100,100,500,1000];
- const [s,cl]=okno(`<div class="h">${esc(t[0])}</div><div class="muted">${[esc(a.n),i?SETI[i]:'',E==='nazad'||a.nov?esc(ed(t[1])):L.was+' '+F0(b0)+' '+esc(ed(t[1]))].filter(Boolean).join(' · ')}</div><div class="big"><button data-d="${-st}">−</button><input inputmode="decimal" value="${v}"><button data-d="${st}">+</button></div><div class="chips">${CH.map(x=>`<button data-d="${x}">${x>0?'+':'−'}${Math.abs(x)}</button>`).join('')}</div>${pr?`<div id="why"><div class="muted" style="text-align:center;margin-bottom:6px">${L.why}</div><div class="chips">${['z','n','m'].map(x=>`<button data-w="${x}">${L[x]}</button>`).join('')}</div></div>`:''}<div class="row2"><button class="btn" id="cx" style="background:#f1f4f8">${L.cancel}</button><button class="btn ok" id="okk">${L.done}</button></div>`);
+function pravka(a,j){const k=D.K[j],t=T(k),o=otpr(a,j),st=t[1]==='կգ'||t[1]==='լ'?.5:1;let v=fact(a,j);
+ const [s,cl]=okno(`<div class="h">${esc(t[0])}</div><div class="muted">${(est(a.c[1])?L.proi:L.zak).replace('-','')}: ${F0(o)} ${esc(t[1])}. ${L.pri}?</div><div class="big"><button data-d="${-st}">−</button><input inputmode="decimal"><button data-d="${st}">+</button></div><div class="row2"><button class="btn" id="cx" style="background:#f1f4f8">${L.cancel}</button><button class="btn ok" id="okk">${L.done}</button></div>`);
+ const inp=$('input',s),up=q=>{if(!q)inp.value=String(v).replace('.',',');inp.style.color=v>o?'#2f7d46':v<o?'#c23b2e':''};up();
+ $$('[data-d]',s).forEach(b=>b.onclick=()=>{v=Math.max(0,R(v+ +b.dataset.d));up()});inp.onfocus=()=>inp.select();inp.oninput=()=>{v=num(inp.value);up(1)};$('#cx',s).onclick=cl;
+ $('#okk',s).onclick=()=>{if(t[1]==='հատ'||!t[1])v=Math.round(v);const A=S.f[kl(a)]=S.f[kl(a)]||{};if(v===base(a,j))delete A[k];else A[k]=v;cl();const y=scrollY;render();scrollTo(0,y)}}
+function list(j,i){if(E==='vyd')return pravka(D.A[S.sel],j);const a=D.A[S.sel],k=D.K[j],t=T(k),pr=E==='otpr',b0=base(a,j,i);let v=fact(a,j,i),w=(S.w[a.k]||{})[k]||'';const sy=syr(k)&&k[0]!=='=',st=t[1]==='կգ'&&!sy||t[1]==='լ'?.5:1,CH=!sy?[-10,-5,5,10]:t[1]==='կգ'?[-25,5,25,100]:[-100,100,500,1000];
+ const [s,cl]=okno(`<div class="h">${esc(t[0])}</div><div class="muted">${[esc(a.n),metka(i),E==='nazad'||a.nov?esc(ed(t[1])):L.was+' '+F0(b0)+' '+esc(ed(t[1]))].filter(Boolean).join(' · ')}</div><div class="big"><button data-d="${-st}">−</button><input inputmode="decimal" value="${v}"><button data-d="${st}">+</button></div><div class="chips">${CH.map(x=>`<button data-d="${x}">${x>0?'+':'−'}${Math.abs(x)}</button>`).join('')}</div>${pr?`<div id="why"><div class="muted" style="text-align:center;margin-bottom:6px">${L.why}</div><div class="chips">${['z','n','m'].map(x=>`<button data-w="${x}">${L[x]}</button>`).join('')}</div></div>`:''}<div class="row2"><button class="btn" id="cx" style="background:#f1f4f8">${L.cancel}</button><button class="btn ok" id="okk">${L.done}</button></div>`);
  const inp=$('input',s),up=q=>{if(!q)inp.value=String(v).replace('.',',');const y=$('#why',s);if(y){y.style.display=v<b0?'':'none';$$('[data-w]',s).forEach(b=>b.classList.toggle('on',b.dataset.w===w))}};up();
  $$('[data-d]',s).forEach(b=>b.addEventListener('click',()=>{v=Math.max(0,R(v+ +b.dataset.d));up()}));$$('[data-w]',s).forEach(b=>b.addEventListener('click',()=>{w=b.dataset.w;up()}));
  inp.addEventListener('focus',()=>inp.select());inp.addEventListener('input',()=>{v=num(inp.value);up(1)});$('#cx',s).addEventListener('click',()=>{cl();render()});
