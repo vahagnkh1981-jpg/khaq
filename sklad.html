@@ -116,7 +116,8 @@ const est=c=>!!c&&c.some(Boolean);
 const base=(a,j,i=0)=>E==='zakaz'?a.c[i][j]:E==='otpr'?Math.max(0,R(a.c[0][j]-a.c[1][j])):E==='vyd'?(est(a.c[3])?a.c[3][j]:est(a.c[1])?a.c[1][j]:a.c[0][j]):E==='nazad'?0:a.c[0][j];
 const kl=(a,i=0)=>i?a.k+'|'+i:a.k;
 const fact=(a,j,i=0)=>{const x=(S.f[kl(a,i)]||{})[D.K[j]];return x===undefined?base(a,j,i):x};
-const KOL=()=>E==='zakaz'?[0,1,2,3]:[0];
+/* какие сети есть у этого вэнселлера (?n=13); сеть с цифрой видна всегда, без n — все три */
+const KOL=()=>E==='zakaz'?[0,1,2,3].filter(i=>!i||!Q.has('n')||Q.get('n').includes(i)||D.A.some(x=>est(x.c[i]))):[0];
 const vse=a=>D.K.map((_,j)=>j).filter(j=>a.c.some(c=>c[j])||KOL().some(i=>fact(a,j,i)||(S.f[kl(a,i)]||{})[D.K[j]]!==undefined));
 const diffs=a=>vse(a).flatMap(j=>KOL().filter(i=>fact(a,j,i)!==base(a,j,i)).map(i=>[j,i]));
 const med=j=>{const x=D.A.map(a=>a.c[0][j]).filter(Boolean).sort((p,q)=>p-q);return x.length>1?x[x.length>>1]:300};
@@ -141,8 +142,8 @@ function tabl(a){const Z=E==='zakaz',kn=(j,i=0)=>{const f=fact(a,j,i),ch=f!==bas
  const any=i=>D.A.some(x=>est(x.c[i]));
  const cols=Z?[]:E==='otpr'?[[L.zak,0]].concat(any(1)?[[L.uje,1]]:[]):E==='vyd'?[[L.zak,0],[L.proi,1]].concat(any(2)?[[L.vch,2]]:[]):E==='nazad'?[[L.vv,0]]:a.nov?[]:[[L.proi,0]];
  const last={otpr:L.otp,vyd:L.rea,nazad:L.go_,pz:L.pri}[E],J=(GRUZ()?D.K.map((_,j)=>j):vse(a)).filter(j=>!syr(D.K[j])).sort((x,y)=>GRUZ()?(D.K[x]<D.K[y]?-1:1):0);
- let h=`<div class="tw${Z?' zk':''}"><div class="cap">${GRUZ()?`<div class="h">${L.tvr}</div>`:a.n&&!Z?`<div class="h">${esc(a.n)}</div>`:''}<div class="muted">${Z?L.mine:E==='nazad'||a.nov?L.put:L.same}</div></div><table><colgroup><col>${Z?'<col style="width:58px"><col style="width:46px"><col style="width:46px"><col style="width:46px"><col style="width:46px">':cols.map(()=>'<col style="width:52px">').join('')+'<col style="width:70px">'}</colgroup><tr><th class="n">${L.tov}</th>`;
- h+=Z?`<th>${L.my}</th><th>Добро-<wbr>цен</th><th>Инес-<wbr>са</th><th>Carre-<wbr>four</th><th>${br(L.it)}</th></tr>`:cols.map(c=>`<th>${br(c[0])}</th>`).join('')+`<th>${br(last)}</th></tr>`;
+ let h=`<div class="tw${Z?' zk':''}"><div class="cap">${GRUZ()?`<div class="h">${L.tvr}</div>`:a.n&&!Z?`<div class="h">${esc(a.n)}</div>`:''}<div class="muted">${Z?L.mine:E==='nazad'||a.nov?L.put:L.same}</div></div><table><colgroup><col>${Z?KOL().map(i=>`<col style="width:${i?KOL().length<4?56:46:58}px">`).join('')+'<col style="width:50px">':cols.map(()=>'<col style="width:52px">').join('')+'<col style="width:70px">'}</colgroup><tr><th class="n">${L.tov}</th>`;
+ h+=Z?KOL().map(i=>`<th>${i?br(['Добро-цен','Инесса','Carre-four'][i-1]):L.my}</th>`).join('')+`<th>${br(L.it)}</th></tr>`:cols.map(c=>`<th>${br(c[0])}</th>`).join('')+`<th>${br(last)}</th></tr>`;
  const df=new Set(diffs(a).map(x=>x[0]));
  J.forEach(j=>{const t=T(D.K[j]),d=df.has(j)||(E==='vyd'&&est(a.c[1])&&a.c[1][j]!==a.c[0][j]);
   h+=`<tr class="${d?'d':''}"><td class="n">${esc(t[0])}${t[1]&&t[1]!=='հատ'?` <small>${esc(ed(t[1]))}${ZV&&fact(a,j)&&Number.isInteger(fact(a,j)/VEDRO[D.K[j]])?' · '+F(fact(a,j)/VEDRO[D.K[j]])+' × '+F(VEDRO[D.K[j]]):''}</small>`:''}</td>`+(Z?KOL().map(i=>kn(j,i)).join('')+`<td class="b">${F(KOL().reduce((s,i)=>s+fact(a,j,i),0))}</td>`:cols.map(c=>`<td class="g">${F(a.c[c[1]][j])}</td>`).join('')+kn(j))+'</tr>'});
